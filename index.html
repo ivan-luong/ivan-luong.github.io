@@ -104,10 +104,13 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .card:hover{transform:translateY(-3px)}
 .card.w{background:var(--card2);box-shadow:inset 0 0 0 1px var(--hair)}
 .card.k{background:var(--ink);color:var(--bg)}
-.card.k .eyebrow,.card.k .lab,.card.k .sum{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.card.k .eyebrow,.card.k .lab{color:color-mix(in srgb,var(--bg) 70%,transparent)}
 .card.wide{grid-column:1/-1}
-.card h3{font-size:clamp(32px,3.6vw,46px)}
-.card .sum{margin:0;color:var(--mute);max-width:44ch}
+.card h3{font-size:clamp(30px,3.2vw,42px)}
+.card .sum{margin:0;font-size:17px;line-height:1.5;max-width:36ch;opacity:.85}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.card .no{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;line-height:1}
+.card .kind{font-size:14px;font-weight:500;opacity:.75;text-align:right}
 .card .num{margin-top:auto;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(46px,5.6vw,72px);line-height:1;letter-spacing:-.03em}
 .card .lab{font-size:14px;color:var(--mute);margin:-4px 0 0}
 .card .go{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:6px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);font-weight:600;font-size:15px}
@@ -484,31 +487,40 @@ const FL = [['NXT',8,18,30],['PDN',84,14,44,'b'],['ORG',90,58,26],['WHC',12,70,4
 $('#floaters').innerHTML = FL.map(([t,x,y,s,c],i) =>
   `<span class="fl ${c||''}" style="left:${x}%;top:${y}%;font-size:${s}px;animation-delay:-${i*0.7}s">${t}</span>`).join('');
 
-/* project cards */
+/* project cards: short card text, so the grid is quick to scan */
+const CARD = {
+  "advansix":            ["AdvanSix", "Three-statement model + DCF", "My DCF says it's about 10% overpriced."],
+  "estia":               ["Estia Health", "LBO", "A take-private like Bain's 2023 deal returns 26% a year."],
+  "whitehaven":          ["Whitehaven Coal", "Team DCF at ASAM", "A buy with a A$9.10 target. I built the balance sheet."],
+  "paladin":             ["Paladin Energy", "Stock pitch", "The restart worked, but the shares have fallen 41% since August."],
+  "origin-data-centres": ["Origin Energy", "Research note", "Why data centres barely show up in Origin's results, and why that could change."]
+};
 const shade = ['', 'w', '', 'k', 'w'];
 function drawCards(){
+  let n = 0;
   $('#list').innerHTML = PROJECTS.map((p,i) => {
     if (i === 0) return `
     <a class="card k wide feat" href="#${esc(p.id)}">
       <div class="l">
-        <p class="eyebrow">Current research / ${esc(p.date)}</p>
+        <p class="eyebrow">Working on now</p>
         <h3>${esc(p.title)}.</h3>
-        <p class="sum">${esc(p.summary)}</p>
-        <div class="num">${esc(p.figure)}</div><p class="lab">${esc(p.figureLabel)}</p>
-        <div class="key"><span class="k1">Published</span><span>In progress</span></div>
-        <div class="go"><u>Read the plan</u><b>↗</b></div>
+        <p class="sum">10 ASX companies, 10 models. Who actually makes money from AI's power demand?</p>
+        <div class="key"><span class="k1">Done</span><span>In progress</span></div>
+        <div class="go"><u>See the plan</u><b>↗</b></div>
       </div>
-      <div class="stairs" aria-label="Model ladder progress">${LADDER.map(([n,s],k) =>
-        `<div class="${s}" style="height:${18+k*9}%" title="${esc(n)}">${k+1}</div>`).join('')}</div>
+      <div class="stairs" aria-label="Model ladder progress">${LADDER.map(([t,s],k) =>
+        `<div class="${s}" style="height:${18+k*9}%" title="${esc(t)}">${k+1}</div>`).join('')}</div>
     </a>`;
+    n++;
+    const [t,kind,line] = CARD[p.id] || [p.title, p.type, p.summary];
     const last = i === PROJECTS.length-1 && (PROJECTS.length-1) % 2 === 1;
     return `
     <a class="card ${shade[(i-1)%shade.length]} ${last?'wide':''}" href="#${esc(p.id)}">
-      <p class="eyebrow">${esc(p.type)} / ${esc(p.tickers.length>24?p.tickers.split(' · ')[0]:p.tickers)}</p>
-      <h3>${esc(p.title)}.</h3>
-      <p class="sum">${esc(p.summary)}</p>
+      <div class="top"><span class="no">${String(n).padStart(2,'0')}</span><span class="kind">${esc(kind)}</span></div>
+      <h3>${esc(t)}</h3>
+      <p class="sum">${esc(line)}</p>
       <div class="num">${esc(p.figure)}</div><p class="lab">${esc(p.figureLabel)}</p>
-      <div class="go"><u>Read the write-up</u><b>↗</b></div>
+      <div class="go"><u>Read it</u><b>↗</b></div>
     </a>`;
   }).join('');
 }
