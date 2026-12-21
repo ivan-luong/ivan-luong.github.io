@@ -49,7 +49,8 @@ header nav a{text-decoration:none;padding:10px 0}
 header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg)!important;font-weight:600;font-size:14px;text-decoration:none}
 .pill:hover{text-decoration:none!important;opacity:.85}
-@media(max-width:600px){header{position:sticky}header .bar{padding:8px 16px}header nav{gap:4px 16px}header nav .opt{display:none}.pill{min-height:40px;padding:0 16px}.mark{font-size:12px;letter-spacing:.12em}}
+@media(max-width:600px){header{position:sticky}header .bar{padding:8px 14px;flex-wrap:nowrap;gap:10px}header nav{gap:14px;flex-wrap:nowrap}header nav a{white-space:nowrap;font-size:14px}header nav .opt{display:none}.pill{min-height:38px;padding:0 14px;font-size:13px!important}.mark{font-size:11.5px;letter-spacing:.1em;white-space:nowrap}}
+@media(max-width:350px){header nav{gap:10px}.pill{padding:0 11px}.mark{letter-spacing:.04em}}
 </style>
 <header>
   <div class="bar">
