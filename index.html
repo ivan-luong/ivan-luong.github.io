@@ -113,7 +113,9 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .rowc{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,14em) 2em;align-items:center;gap:8px 28px;min-height:170px;padding:26px clamp(22px,3vw,40px);background:var(--card);color:var(--ink);text-decoration:none;transition:transform .2s}
 .rowc:hover{transform:translateX(4px)}
 .rowc .no{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;line-height:1;align-self:start;padding-top:4px}
-.rowc .kind{display:block;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;opacity:.65;margin-bottom:8px}
+.rowc .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
+.rowc .kind{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;opacity:.65}
+.rowc .done{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair);white-space:nowrap}
 .rowc h3{font-size:clamp(28px,3vw,40px);margin-bottom:8px}
 .rowc .sum{margin:0;font-size:17px;line-height:1.5;max-width:52ch;opacity:.85}
 .rowc .fig{text-align:right}
@@ -543,14 +545,14 @@ function drawCards(){
     return `
     <a class="rowc" href="#${esc(p.id)}">
       <span class="no">${String(i+1).padStart(2,'0')}</span>
-      <div><span class="kind">${esc(kind)}</span><h3>${esc(t)}</h3><p class="sum">${esc(line)}</p></div>
+      <div><div class="meta"><span class="done">✓ Completed · ${esc(p.date.split(' · ')[0])}</span><span class="kind">${esc(kind)}</span></div><h3>${esc(t)}</h3><p class="sum">${esc(line)}</p></div>
       <div class="fig"><div class="num">${esc(p.figure)}</div><p class="lab">${esc(p.figureLabel)}</p></div>
       <b class="arr" aria-hidden="true">↗</b>
     </a>`;
   }).join('') + (next ? `
     <a class="rowc next" href="#${esc(f.id)}">
       <span class="no">${String(rest.length+1).padStart(2,'0')}</span>
-      <div><span class="kind">Coming next</span><h3>${esc(next[0])}</h3><p class="sum">The next model in my AI power project.</p></div>
+      <div><div class="meta"><span class="kind">Coming next</span></div><h3>${esc(next[0])}</h3><p class="sum">The next model in my AI power project.</p></div>
       <div class="fig"></div>
       <b class="arr" aria-hidden="true">↗</b>
     </a>` : '');
