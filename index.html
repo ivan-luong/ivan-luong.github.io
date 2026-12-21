@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan Luong research</title>
+<meta name="claude:search" content="A black-and-white personal finance portfolio site for posting valuation models, stock pitches and research notes. Visitors browse a ruled ledger of projects and open each one as a full write-up with key figures, assumptions, method and risks. Styled like a stark annual report: condensed headlines, hairline rules, solid black panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:light-dark(#5c5c5c,#a3a3a3);--rule:light-dark(#000,#fff);--hair:light-dark(#d4d4d4,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",Helvetica,Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+p{max-width:66ch;margin:0 0 14px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule)}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:12px max(5vw,16px)}
+header .in{max-width:none}
+.mark{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;text-decoration:none;line-height:1}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;padding:10px 0;font-size:15px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){header{position:static}nav{gap:0 18px}nav a{padding:8px 0}}
+</style>
+<header>
+  <div class="in">
+    <a class="mark" href="#">Ivan Luong</a>
+    <nav aria-label="Site">
+      <a href="#">Work</a>
+      <a href="#ai-power">Current research</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/ivanluong1528">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:2px solid var(--rule)}
+.hero .txt{padding:clamp(36px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.hero h1{font-size:clamp(52px,9vw,128px);line-height:.9}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:0}
+.panel{background:var(--ink);color:var(--bg);padding:clamp(24px,3vw,40px) max(5vw,16px) 0 clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:18px;text-decoration:none}
+.panel h2{font-size:clamp(28px,3.4vw,44px);max-width:16ch}
+.panel p{margin:0;font-size:15px;opacity:.8;max-width:44ch}
+.stairs{display:flex;align-items:flex-end;gap:6px;height:clamp(200px,28vw,330px);margin-top:auto;margin-right:calc(-1*max(5vw,16px))}
+.stairs div{flex:1;border:1.5px solid var(--bg);border-bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font:600 13px "Instrument Sans",sans-serif}
+.stairs .done{background:var(--bg);color:var(--ink)}
+.stairs .wip{border-width:3px;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--bg) 35%,transparent) 6px 7px)}
+.stairs .todo{border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;opacity:.85}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1.5px solid currentColor}
+.key .k1::before{background:currentColor}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stairs{margin-right:calc(-1*max(5vw,16px))}}
+</style>
+<section class="hero">
+  <div class="txt">
+    <h1>Ivan<br>Luong</h1>
+    <p class="lede">Hi, I'm Ivan. I study chemical engineering and finance at Monash, and this is where I keep the models and stock pitches I've worked on. Most of them are on ASX energy and resources companies.</p>
+  </div>
+  <a class="panel" href="#ai-power" aria-label="Current research: power for AI data centres">
+    <h2>Power for AI data centres</h2>
+    <p>What I'm working on now. AI data centres need a huge amount of power, and I wanted to see which ASX companies actually make money from that. I'm going through 10 of them and building the models as I go.</p>
+    <div class="key"><span class="k1">Published</span><span>In progress</span></div>
+    <div class="stairs" id="stairs"></div>
+  </a>
+</section>
+
+<style>
+.ledger h2{font-size:clamp(34px,4.4vw,52px)}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;padding-bottom:18px;border-bottom:2px solid var(--rule)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,11em);gap:6px 28px;padding:22px 0;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
+.row:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.row h3{font-size:clamp(24px,2.6vw,32px)}
+.row .meta{font-size:14px;color:var(--mute)}
+.row .sum{margin:6px 0 0;font-size:15.5px}
+.fig{text-align:right}
+.fig .big{font-size:clamp(30px,3.6vw,44px);display:block}
+.fig small{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.fig{text-align:left}}
+</style>
+<section class="band ledger">
+  <div class="in">
+    <div class="lhead">
+      <h2>Work</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+    </div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<style>
+.about{border-top:2px solid var(--rule)}
+.about .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.photo{aspect-ratio:4/5;background:var(--ink);color:var(--bg);display:grid;place-items:center;overflow:hidden;position:relative}
+.photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block}
+.photo span{font-size:14px;opacity:.7}
+.about h2{font-size:clamp(40px,5vw,64px)}
+.about .sub{font-size:17px;color:var(--mute);margin:8px 0 22px}
+.spec{display:grid;grid-template-columns:8.5em minmax(0,1fr);border-top:1.5px solid var(--rule);margin:0}
+.spec dt,.spec dd{padding:12px 0;border-bottom:1px solid var(--hair);margin:0}
+.spec dt{font-size:14px;color:var(--mute)}
+.spec dd{font-weight:600}
+.spec dd small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.pts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 40px;margin-top:28px}
+.pts h3{font-size:24px;margin-bottom:8px}
+.pts ul{margin:0;padding:0;list-style:none}
+.pts li{padding:7px 0 7px 22px;position:relative;font-size:15.5px;border-bottom:1px solid var(--hair)}
+.pts li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--ink)}
+@media(max-width:820px){.about .in{grid-template-columns:minmax(0,1fr)}.photo{max-width:min(260px,70%)}.pts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="in">
+    <div class="photo"><img src="photo.jpg" alt="Ivan Luong" onerror="this.remove()"><span>Photo</span></div>
+    <div>
+      <h2>About</h2>
+      <p class="sub">Third year at Monash. I want to end up in investment banking.</p>
+      <dl class="spec">
+        <dt>Studying</dt><dd>Engineering (Honours) and Commerce, Monash University<small>Chemical engineering and finance · finishing Dec 2028</small></dd>
+        <dt>Looking for</dt><dd>An internship in investment banking, private credit or equity research</dd>
+        <dt>Experience</dt><dd>Investment analyst, ASAM<small>Jul – Nov 2026</small></dd>
+        <dt></dt><dd>Marketing lead, Monash BEST<small>Jan – Jul 2026</small></dd>
+        <dt>Focus</dt><dd>ASX energy, resources and infrastructure</dd>
+        <dt>Tools</dt><dd>Excel, PowerPoint, S&amp;P Capital IQ</dd>
+      </dl>
+      <div class="pts">
+        <div>
+          <h3>What I've done</h3>
+          <ul>
+            <li>Did the balance sheet forecasts for our team's Whitehaven Coal DCF at ASAM</li>
+            <li>Got into ASAM by pitching Paladin Energy</li>
+            <li>Built a DCF on AdvanSix and an LBO on Estia Health in my own time</li>
+            <li>Currently working through 10 ASX companies for my AI power project</li>
+            <li>Ran a 5-person marketing team at Monash BEST. We got 100+ sign-ups for industry night, about 20% more than the year before</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Outside uni</h3>
+          <ul>
+            <li>Gym</li>
+            <li>Basketball</li>
+            <li>Long-distance running</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#project{display:none}
+body.proj #home{display:none}body.proj #project{display:block}
+.ph{border-bottom:2px solid var(--rule)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;margin-bottom:18px}
+.back:hover{text-decoration:underline}
+.ph .tags{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.ph h1{font-size:clamp(42px,6.4vw,84px);max-width:16ch}
+.verdict{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;margin-top:clamp(26px,3vw,40px);background:var(--ink);color:var(--bg)}
+.verdict p{margin:0;padding:clamp(20px,3vw,36px);font-size:clamp(19px,2vw,24px);line-height:1.35;max-width:none}
+.vbar{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;border-left:1.5px solid var(--bg)}
+.vbar .bl{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:10px;font-size:14px}
+.vbar .bl i{display:block;height:26px;background:var(--bg)}
+.vbar .bl i.o{background:transparent;border:1.5px solid var(--bg)}
+@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}.vbar{border-left:0;border-top:1.5px solid var(--bg)}}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-bottom:2px solid var(--rule)}
+.kf div{padding:20px 20px 20px 0;border-right:1px solid var(--hair)}
+.kf div:last-child{border-right:0}
+.kf .big{font-size:clamp(34px,4vw,52px);display:block}
+.kf span{font-size:14px;color:var(--mute)}
+.kf span.big{color:var(--ink);font-size:clamp(30px,4vw,52px)}
+@media(max-width:600px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf div{border-right:0;border-bottom:1px solid var(--hair);padding:14px 12px 14px 0}}
+.body{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:24px 56px}
+.toc{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.toc a{text-decoration:none;padding:6px 0;border-bottom:1px solid var(--hair)}
+.toc a:hover{text-decoration:underline}
+.body section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--hair)}
+.body section:last-child{border-bottom:0}
+.body h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px;max-width:22ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--rule)}
+td.n,th.n{text-align:right}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+ol.steps li::before{content:counter(s);font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:26px;line-height:1}
+ol.steps b{display:block}
+.ph-note{font-size:14px;color:var(--mute);border-left:2px solid var(--rule);padding-left:12px;margin:0 0 18px}
+ul.bul{list-style:none;padding:0;margin:0 0 14px;max-width:70ch}
+ul.bul li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--hair)}
+ul.bul li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;background:var(--ink)}
+ul.src{padding-left:1.1em;margin:0 0 12px;font-size:15px}ul.src li{margin:4px 0}
+.files{display:flex;flex-wrap:wrap;gap:10px}
+.files a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-size:15px}
+.files a:hover{background:var(--ink);color:var(--bg)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--rule)}
+.pager a{padding:22px 0;text-decoration:none}
+.pager a:last-child{text-align:right}
+.pager small{display:block;font-size:13px;color:var(--mute)}
+.pager b{font-family:"Sofia Sans Condensed",sans-serif;font-size:24px}
+@media(max-width:820px){.body{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 16px}.toc a{border:0}}
+</style>
+<article id="project" aria-live="polite"></article>
+
+<style>
+footer{border-top:2px solid var(--rule)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:14px}
+</style>
+<footer class="band">
+  <div class="in">
+    <span>Email ivanluong38@gmail.com · <a href="https://www.linkedin.com/in/ivanluong1528">LinkedIn</a></span>
+    <span class="mute">My own work for learning, not investment advice. © 2026 Ivan Luong</span>
+  </div>
+</footer>
+
+<script>
+{
+/* ============================================================
+   HOW TO ADD A PROJECT
+   Copy one object in PROJECTS, give it a new id (letters, digits,
+   hyphens), fill the fields, and it appears in the ledger with its
+   own page at #your-id. Any field you leave out is skipped.
+   ============================================================ */
+
+const LADDER = [ // status: done | wip | todo
+  ['Sector primer','wip'],['Trading comps','done'],['NEXTDC 3-statement + DCF','done'],
+  ['AGL debt capacity','wip'],['Uranium NAV','todo'],['Origin SOTP','todo'],
+  ['Rate sensitivity','todo'],['Merger model','todo'],['LBO','todo'],['Research notes','todo']
+];
+
+const PROJECTS = [
+  {
+    id:'ai-power', type:'Research', date:'Dec 2026', title:'Power for AI data centres',
+    tickers:'NXT · IFT · GMG · ORG · AGL · WDS · STO · PDN · BOE · DYL',
+    summary:'Everyone\'s talking about AI. I wanted to know which ASX companies actually make money from the power it needs.',
+    figure:'10', figureLabel:'companies covered',
+    verdict:'Still a work in progress. As I finish each model I\'ll add the write-up here, so there\'ll be more soon.',
+    keyFigures:[['10','ASX companies'],['10','models in the ladder'],['2','published so far']],
+    sections:[
+      {h:'The question', p:['AI data centres run all day, every day, and use a huge amount of electricity. Someone has to supply it, so I\'m trying to work out who actually benefits. Is it the data centre owners, the power companies selling to them, gas producers, or uranium miners? And has the market already priced it in?']},
+      {h:'Coverage', table:{head:['Group','Companies'],rows:[['Data centres','NEXTDC (NXT), Infratil (IFT), Goodman (GMG)'],['Generators and retailers','Origin (ORG), AGL (AGL)'],['Gas','Woodside (WDS), Santos (STO)'],['Uranium','Paladin (PDN), Boss (BOE), Deep Yellow (DYL)']]}},
+      {h:'Models', ladder:true}
+    ]
+  },
+  {
+    id:'advansix', type:'Valuation', date:'2026', title:'AdvanSix three-statement model and DCF',
+    tickers:'NYSE: ASIX', summary:'A three-statement model and DCF I built from scratch using SEC filings.',
+    figure:'−10%', figureLabel:'implied vs share price',
+    verdict:'I got US$18.83 a share. It was trading at US$20.97, so on my numbers it looks about 10% overpriced.',
+    compare:[['Implied value',18.83,'US$18.83'],['Share price',20.97,'US$20.97']],
+    keyFigures:[['US$18.83','Implied value per share'],['US$20.97','Share price'],['9.4%','WACC (CAPM)']],
+    sample:true,
+    sections:[
+      {h:'Why this company', p:['What the company does and why you picked it, in two or three sentences.']},
+      {h:'Key assumptions', table:{head:['Driver','Assumption','Basis'],rows:[['WACC','9.4%','CAPM'],['Revenue growth','','Your basis'],['EBITDA margin','',''],['Capex (% of revenue)','',''],['Terminal growth','','']]}},
+      {h:'How the model works', steps:[['Historicals','Which years you used and where the numbers came from.'],['Income statement','How you forecast revenue and costs.'],['Balance sheet and cash flow','How you forecast working capital, capex and debt, and how you linked the three statements.'],['DCF','Free cash flow, WACC, terminal value, and how you got from enterprise value to a share price.']]},
+      {h:'Risks', p:['Which assumptions move the answer the most, and what would make you change your view.']},
+      {h:'What I would do differently', p:['What you\'d change if you built it again.']},
+      {h:'Files', files:[['Model (on request)','mailto:ivanluong38@gmail.com?subject=AdvanSix%20model']]}
+    ]
+  },
+  {
+    id:'estia', type:'LBO', date:'2026', title:'Estia Health take-private',
+    tickers:'ASX: EHE', summary:"A take-private LBO based on Bain Capital's real 2023 deal for the company.",
+    figure:'26.0%', figureLabel:'IRR · 3.2x MOIC',
+    verdict:'Put 4.5x EBITDA of debt on it, sell after five years, and you get 3.2x your money back. That\'s a 26.0% IRR.',
+    compare:[['Senior debt',3.5,'3.5x EBITDA'],['Subordinated',1.0,'1.0x EBITDA']],
+    keyFigures:[['26.0%','IRR'],['3.2x','MOIC'],['4.5x','Total debt / EBITDA'],['5 yrs','Hold period']],
+    sections:[
+      {h:'Debt structure', table:{head:['Tranche','x EBITDA'],rows:[['Senior','3.5x'],['Subordinated','1.0x'],['Total','4.5x']]}}
+    ]
+  },
+  {
+    id:"whitehaven", type:"Pitch", date:"Oct 2026", title:"Whitehaven Coal",
+    tickers:"ASX: WHC", summary:"The buy case we pitched at ASAM. My job in the model was the balance sheet.",
+    figure:"A$9.10", figureLabel:"target · about 15% upside",
+    verdict:"We pitched Whitehaven as a buy at ASAM in October with a A$9.30 target. After I fixed two problems in the model in December, I'd put it closer to A$9.10. That's still about 15% above the A$7.91 price we pitched at.",
+    compare:[["DCF",8.74,"A$8.74"],["Comps",9.94,"A$9.94"],["Target",9.10,"A$9.10"],["Pitch price",7.91,"A$7.91"]],
+    keyFigures:[["A$9.10","Target (70% DCF, 30% comps)"],["A$7.91","Share price when we pitched"],["7.96%","WACC"],["A$738m","Paid to BHP and Mitsubishi in FY26"]],
+    sections:[
+      {h:"The short version", p:["Whitehaven bought two Queensland met coal mines from BHP and Mitsubishi in 2024 and is still paying for them. Those payments soak up most of its cash right now, which makes the business look worse than it is. Our case had three parts:"],
+       list:[
+        "The cash is being hidden. In FY26 the business made A$508m after capex, and A$738m went straight out on acquisition payments. The last payment lands in FY28, so FY29 is the first clean year.",
+        "Coal is tight in the short term. Gas disruption through Hormuz, El Niño and safety shutdowns in Chinese mines are all supporting prices. Our base case only uses higher prices for FY27, and even then below spot.",
+        "Nobody can open a new mine. NSW stopped accepting greenfield coal applications in March 2026 and the banks have pulled back, so Whitehaven's existing approvals are worth more than they look."
+       ]},
+      {h:"What I did", p:["This was a team of six. I built the balance sheet forecasts and made sure they tied back to the income statement and cash flow statement. It was my first time doing three-statement forecasting, so a lot of it was learning as I went."],
+       list:[
+        "Working capital from receivable, inventory and payable days",
+        "PP&E rolled forward from capex and depreciation",
+        "Debt schedule linked from the debt tab",
+        "Checks that the balance sheet balanced and cash matched the cash flow statement every year"
+       ]},
+      {h:"How the valuation works", steps:[
+        ["Mine by mine","Each mine has its own sheet: production from marketable reserves, realised price, cost per tonne and royalties. Each one runs until its reserves or its approval runs out."],
+        ["Three statements","The mines add up to a group income statement, balance sheet and cash flow."],
+        ["DCF with no terminal value","Free cash flow is discounted at 7.96% out to FY57. A mine runs out, so a growth-forever terminal value would be valuing coal that isn't there."],
+        ["Equity bridge","Take off debt, the remaining acquisition payments and rehab provisions, add cash, the rare earths investment and exploration assets."],
+        ["Blend","70% DCF and 30% trading comps (Yancoal, New Hope, Stanmore). The DCF gets more weight because it captures mine life and our coal price views."]
+      ]},
+      {h:"Key assumptions", table:{head:["Driver","Base case","Why"],rows:[
+        ["Met coal","US$250/t FY27, then US$230/t","Below spot. Long run sits just under the 90th percentile of the cost curve, where high-cost supply drops out"],
+        ["Thermal coal","US$140/t FY27, then US$118/t","Below spot and close to the pre-war price"],
+        ["AUD/USD","0.70 every year","Roughly the 10-year average"],
+        ["QLD price realisation","About 76%","Average of FY25 and FY26, to smooth out pricing lag"],
+        ["Mine life","Marketable reserves only","Leaves about 200Mt of reserves unpriced"],
+        ["WACC","7.96%","Cost of equity 9.08%, after-tax cost of debt 4.4%, about 76/24 equity to debt"]
+      ]}},
+      {h:"What moves the answer", list:[
+        "Coal prices matter most. Moving our whole price deck 10% either way takes the DCF anywhere from about A$4.10 to A$13.80.",
+        "The Australian dollar is next. Whitehaven sells in US dollars and pays costs in Australian dollars, so 5 cents on AUD/USD is worth about A$3.50 a share.",
+        "WACC 1% either way gives about A$8.19 to A$9.99."
+      ]},
+      {h:"What's changed since the pitch", p:[
+        "The share price dropped from A$7.91 to a low of A$6.68 on 20 November, then came back to A$7.66 by the end of the month. I couldn't find any company-specific news behind it. Oil fell about 20% on Iran peace talks, ASX energy stocks fell 6.1% in November and the whole market sold off, so it looks like a sector move.",
+        "The first part of the case still holds, but the cash build is running about a quarter late because of port problems. The coal tightness part is weaker, since more of the price turned out to be Iran war premium than we thought. The approvals part hasn't changed."
+      ]},
+      {h:"What I'd do differently", p:["Two mistakes I found after we pitched. Corporate costs kept running after every mine had closed, which made no sense. And the model used two different share counts in different places. Fixing both moved the DCF from A$9.03 to A$8.74. Next time I'd link every input to one cell from the start and test what happens at the end of the forecast, not just the first few years."]},
+      {h:"What would make us sell", list:[
+        "Long-run coal prices settling where consensus has them (about US$202/t met, US$100/t thermal)",
+        "The Australian dollar staying around 0.72 or higher",
+        "No final investment decision on the Vickery mine by FY28",
+        "Queensland raising coal royalties again"
+      ]},
+      {h:"Files", p:["The model was built as a team at ASAM, so I can't share it publicly. Happy to talk through it."]}
+    ]
+  },
+  {
+    id:"paladin", type:"Pitch", date:"Jul 2026 · updated Dec 2026", title:"Paladin Energy",
+    tickers:"ASX: PDN",
+    summary:"The stock I pitched to get into ASAM. The restart worked in FY26, but the shares have since fallen about 40%. Here's what changed.",
+    figure:"−41%", figureLabel:"share price, 26 Aug to 17 Dec 2026",
+    verdict:"I pitched Paladin in July because it restarted an existing mine just as AI started pushing up nuclear demand. FY26 delivered on that. Since then a weak September quarter, a A$525m equity raise and a sell-off across uranium stocks have taken the shares from A$12.57 to about A$7.39, even with long-term uranium prices at a record. Whether that's an opportunity is what my uranium NAV needs to answer.",
+    compare:[["FY26 margin",26.7,"US$26.7/lb"],["Sep-26 quarter",17.8,"US$17.8/lb"]],
+    keyFigures:[["4.82 Mlb","FY26 production, up 60%"],["US$26.7/lb","FY26 margin (price less cost of production)"],["A$525m","Raised at A$7.80 in November"],["~20 Mlb","Contracted out to 2030, about half market-linked"]],
+    sections:[
+      {h:"Why I picked it (July 2026)", p:["Paladin combines two things I'm genuinely excited about: the AI boom and the comeback of nuclear power. It's a Perth-based uranium miner, and its main asset is the Langer Heinrich mine in Namibia (75% owned), which restarted in 2024. It also has development projects in Canada and Australia.",
+        "What caught my eye was that production was ramping up quickly, guidance had just been raised twice in a row, and cost per pound was falling. To me that said the business was scaling well, not just getting lucky. Analysts also couldn't agree on it, with Goldman Sachs and Macquarie on opposite sides, which made me want to dig in."]},
+      {h:"What's happened since", list:[
+        "FY26 delivered. Production was 4.82 Mlb, up 60% and at the top of guidance. Sales revenue rose 71% to US$304.3m, and cost of production was US$43.3/lb, at the low end of guidance.",
+        "The September quarter was weaker. A planned maintenance shutdown and harder ore cut production to 1.00 Mlb from 1.23 Mlb, and cost of production jumped to US$61.6/lb. The realised price rose to US$79.4/lb, so the margin held at about US$18/lb, but that's a lot thinner than FY26. FY27 guidance (5.1–5.6 Mlb at US$44–48/lb) was kept.",
+        "Paladin raised A$525m at A$7.80 a share on 13 November, mostly to build Patterson Lake South in Canada, and then dropped a A$50m share purchase plan for retail holders on 8 December because of market conditions.",
+        "The share price went from A$12.57 on 26 August to a low of A$5.61 in late November, and was about A$7.39 by mid-December. Shaw & Partners put most of it down to risk aversion, small caps underperforming and worries about AI stocks.",
+        "Analysts are still split, which is the same thing that got me interested in July. Shaw has a A$17.50 target, while Red Leaf has a sell, pointing to dilution and the wait before Canada produces any cash."
+      ]},
+      {h:"Why it's not just riding the uranium price", p:["Uranium spot prices haven't really broken out. They mostly moved between about US$73 and US$91 a pound. But in FY26 Paladin's production, revenue and share price all jumped together when it beat guidance and showed real profit. That said the restart was well executed.",
+        "The flip side is that most uranium is sold on long-term contracts, so realised prices lag the market. Paladin has about 20 Mlb contracted out to 2030, roughly half linked to market prices. That's why the record term price in October didn't flow straight through to its numbers."]},
+      {h:"Where AI comes in", steps:[
+        ["AI needs power around the clock","Amazon, Meta and Microsoft are spending huge amounts on AI infrastructure, and data centres need power 24/7."],
+        ["Wind and solar can't do it alone","They don't run all day and night, so there's been a push back to nuclear. Constellation Energy has signed big supply deals with Microsoft and Meta."],
+        ["Uranium becomes the bottleneck","More nuclear means more demand for uranium, and new mines take years to build."],
+        ["Paladin already had a mine","It only had to restart Langer Heinrich, not build one, so it could get supply to market much faster than a new project."]
+      ]},
+      {h:"The last five years", list:[
+        "2022–2023: no production and no revenue. Langer Heinrich was on care and maintenance, so Paladin made losses both years.",
+        "2024: the mine restarted and Paladin showed a profit, but that came from a non-cash impairment reversal. Take it out and they made an operating loss.",
+        "FY2025: production went up, but extreme weather in Namibia forced a guidance cut and the mine ran at about 50% capacity on full costs. It showed how exposed they are with one mine.",
+        "FY2026: the restart paid off, with production up 60% and costs at the low end of guidance."
+      ]},
+      {h:"Risks", list:[
+        "One mine. The September quarter showed again how much a shutdown or a patch of harder ore moves the numbers.",
+        "Dilution and a long wait for Canada. The raise added about 67 million shares, and Patterson Lake South isn't targeted to produce until 2031.",
+        "Canada approvals. Paladin signed a benefits agreement with the Birch Narrows Dene First Nation in October, which eases one of the risks I flagged in July. There's also been a Métis Nation court challenge to the environmental approval, which I haven't seen resolved yet.",
+        "Uranium owed back. Paladin has 400,000 lb of borrowed uranium to return over the next year, and pays fees on those loans.",
+        "Cost of production leaves out royalties, capex and head office, so the real all-in margin is lower than the headline."
+      ]},
+      {h:"Why P/E is misleading here", p:["P/E is normally a key number, but it doesn't mean much for Paladin. Trailing earnings still include the end of the ramp-up, when depreciation on the restart was running at about double what analysts expected and costs were still scaling up. One year of earnings doesn't show what the business really looks like.",
+        "Miners are better valued on price to net asset value: the share price against what the mine's reserves are worth, from discounting the free cash flow it should generate over its remaining life. That's the model I'm building next."]},
+      {h:"What I'm watching", list:[
+        "Whether Langer Heinrich can get back to about 1.4 Mlb a quarter for the rest of FY27, as guidance needs",
+        "The all-in sustaining cost, which the quarterly report doesn't give",
+        "What Patterson Lake South will cost to build, and whether A$525m covers it",
+        "New contracts signed nearer the record term price, which would lift future realised prices"
+      ]},
+      {h:"What I'd do differently", p:["This was my first stock pitch, and I didn't have the valuation tools yet, so it was a story with numbers rather than a model. I'd also have spent more time on the contract book, because it explains why a record uranium price doesn't show up in the results straight away. A uranium NAV is the next model in my AI power project, and it'll go here when it's done."]},
+      {h:"Sources", links:[
+        ["Paladin FY2026 results presentation (26 Aug 2026)","https://www.paladinenergy.com.au/"],
+        ["Paladin September 2026 quarterly report","https://announcements.asx.com.au/asxpdf/20261014/pdf/075963dqtq1mr2.pdf"],
+        ["Motley Fool, 17 Dec 2026: share price, raise and broker views","https://www.fool.com.au/2026/12/17/down-40-over-3-months-are-paladin-energy-shares-too-cheap-to-ignore/"],
+        ["Kalkine: details of the A$525m raise","https://kalkine.com.au/news/energy/how-will-paladin-energy-asxpdn-use-its-a525-million-raise-for-patterson-lake-south"],
+        ["Mining Weekly: Birch Narrows Dene agreement","https://www.miningweekly.com/article/paladin-advances-canadian-project-namibian-output-falls-on-maintenance-shut-2026-10-14"]
+      ], note:"Margins are realised price less cost of production, my own calculations from Paladin's reports."}
+    ]
+  },
+  {
+    id:"origin-data-centres", type:"Research", date:"Nov 2026", title:"Origin Energy and data centres",
+    tickers:"ASX: ORG",
+    summary:"Origin said data centres helped its volumes in the March 2026 quarter, then barely mentioned them at its full-year results. I wanted to know why.",
+    figure:"~6 TWh", figureLabel:"possible extra sales a year by 2035–36",
+    verdict:"Data centres are lifting Origin's business electricity sales, but they barely appear in its FY26 result because they're still small and don't suit what Origin is building. NSW's new rules, published four days after the result, could change that: new data centres will have to pay for storage and backup, which is exactly what Origin has the most of.",
+    keyFigures:[["+7%","Business volumes, March quarter"],["+1%","Business volumes, full year"],["25%","Storage each new NSW data centre must add"],["~6 TWh","Extra sales a year if Origin holds its share"]],
+    sections:[
+      {h:"What Origin said in 2026", table:{head:["Document","What it says about data centres"],rows:[
+        ["March quarter report (27 Apr)","Business volumes up 7% on a year earlier, driven by new and increased demand from data centres"],
+        ["June quarter report (31 Jul)","Up 7% in the quarter, but business volumes fell in the first half, so the full year was up only 1%"],
+        ["Results presentation and annual report (13 Aug)","Not in the presentation. One line in the annual report's risk section"],
+        ["Results call (13 Aug)","Not in the prepared remarks. In Q&A the CEO called them a growth driver of electricity demand"]
+      ]}},
+      {h:"Why the result leaves them out", steps:[
+        ["Too small to move profit yet","Business sales were 19.9 TWh in FY26, up just 0.1 TWh. Energy Markets EBITDA rose from A$1,404m to A$1,701m, but that came from higher electricity margins and lower costs, not data centres."],
+        ["They don't suit what Origin is building","Data centres want flat power all day. Origin's new capacity is batteries (1.3 GW running, 1.8 GW planned), which cover a few hours of evening peak. Its big all-day supplier, the 2,880 MW Eraring coal plant, closes in April 2029."]
+      ]},
+      {h:"What NSW's new rules change", p:[
+        "Under the draft Data Centre Reliability Obligation (final guidelines due 31 January 2027), every new NSW data centre has to sign 10-year contracts for 100% new NSW renewables, add 4-hour storage equal to 25% of that wind and solar, and be able to cut its demand by 25% for 2 hours.",
+        "Here's the NSW Government's own example of a 100 MW data centre, set against Origin:"
+       ],
+       table:{head:["100 MW data centre","Requirement","Against Origin"],rows:[
+        ["Uses per year","876 GWh","About 4% of Origin's FY26 business sales"],
+        ["Must contract","118 MW wind + 214 MW solar","Open to any supplier"],
+        ["Must add storage","83 MW / 332 MWh","About 5% of Origin's planned battery fleet"]
+       ]},
+       after:["Wind and solar can't run a data centre around the clock, so the rules make each one pay for storage and flexibility as well. Origin says it has the largest battery and peaking portfolio in the market. The thing that made data centres a poor fit becomes Origin's selling point."]},
+      {h:"How big it could be", p:["AEMO expects data centres to go from about 5 TWh of grid demand today (about 3%) to about 34 TWh (about 13%) by 2035–36. Origin sold 36.5 TWh in FY26, roughly a fifth of the grid. If it keeps that share of the increase, that's about 6 TWh a year more, or about a sixth of its FY26 sales."]},
+      {h:"What I'm watching", list:[
+        "Business volumes in the December quarter report (January) and the half-year result (February 2027)",
+        "Any storage or backup contracts with NSW data centres once the final rules land",
+        "A data centre deal at Eraring. Origin said in June it was in early talks with partners"
+      ]},
+      {h:"Sources", links:[
+        ["Origin March 2026 quarterly report","https://announcements.asx.com.au/asxpdf/20260427/pdf/06ywbyxms9scmn.pdf"],
+        ["Origin June 2026 quarterly report","https://www.originenergy.com.au/wp-content/uploads/252/Quarterly-Report-June-2026-Report.pdf"],
+        ["FY26 results presentation","https://www.originenergy.com.au/wp-content/uploads/151/Origin-Energy-FY26-Investor-Presentation.pdf"],
+        ["FY26 annual report","https://www.originenergy.com.au/wp-content/uploads/95/Origin-Energy-FY26-Annual-Report.pdf"],
+        ["FY26 results call transcript","https://in.investing.com/news/transcripts/earnings-call-transcript-origin-energy-rises-on-strong-cash-flow-in-h2-2026-93CH-5553725"],
+        ["AEMO 2026 ESOO","https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-electricity-statement-of-opportunities.pdf"],
+        ["NSW Data Centre Reliability Obligation (draft)","https://www.energy.nsw.gov.au/sites/default/files/2026-11/NSW-Govt-Data-Centre-Reliability-Obligation.pdf"],
+        ["The Energy, 4 June 2026","https://theenergy.co/articles/frank-calabria"]
+       ], note:"Percentages against Origin are my own calculations."}
+    ]
+  }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hero staircase */
+$('#stairs').innerHTML = LADDER.map(([n,s],i) =>
+  `<div class="${s}" style="height:${18+i*9}%" title="${esc(n)}">${i+1}</div>`).join('');
+
+/* ledger */
+const types = ['All', ...new Set(PROJECTS.map(p => p.type))];
+let filter = 'All';
+try { filter = localStorage.getItem('il-filter') || 'All'; } catch(e) {}
+if (!types.includes(filter)) filter = 'All';
+
+function drawList(){
+  $('#filters').innerHTML = types.map(t =>
+    `<button type="button" data-t="${esc(t)}" aria-pressed="${t===filter}">${esc(t)}</button>`).join('');
+  $('#list').innerHTML = PROJECTS.filter(p => filter==='All' || p.type===filter).map(p => `
+    <a class="row" href="#${esc(p.id)}">
+      <div class="meta">${esc(p.type)}<br>${esc(p.date)}</div>
+      <div><h3>${esc(p.title)}</h3><div class="meta">${esc(p.tickers)}</div><p class="sum">${esc(p.summary)}</p></div>
+      <div class="fig"><span class="big">${esc(p.figure)}</span><small>${esc(p.figureLabel)}</small></div>
+    </a>`).join('');
+}
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.t; try { localStorage.setItem('il-filter', filter); } catch(e) {}
+  drawList();
+});
+addEventListener('claude:export', e => e.detail.setRows('#list', PROJECTS.map(p => ({Type:p.type, Date:p.date, Title:p.title, Tickers:p.tickers, Summary:p.summary, Figure:`${p.figure} ${p.figureLabel}`}))));
+
+/* project page */
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function section(s){
+  let h = `<section id="s-${slug(s.h)}"><h2>${esc(s.h)}</h2>`;
+  (s.p||[]).forEach(t => h += `<p>${esc(t)}</p>`);
+  if (s.table) h += `<div class="scroll"><table class="stack"><thead><tr>${s.table.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${
+    s.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c?esc(c):'<span class="mute">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (s.steps) h += `<ol class="steps">${s.steps.map(([b,t])=>`<li><div><b>${esc(b)}</b>${esc(t)}</div></li>`).join('')}</ol>`;
+  if (s.ladder) h += `<ol class="steps">${LADDER.map(([n,st])=>`<li><div><b>${esc(n)}</b><span class="mute">${st==='done'?'Published':st==='wip'?'In progress':'To come'}</span></div></li>`).join('')}</ol>`;
+  if (s.list) h += `<ul class="bul">${s.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+  (s.after||[]).forEach(t => h += `<p>${esc(t)}</p>`);
+  if (s.links) h += `<ul class="src">${s.links.map(([l,u])=>`<li><a href="${esc(u)}">${esc(l)}</a></li>`).join('')}</ul>`;
+  if (s.note) h += `<p class="mute">${esc(s.note)}</p>`;
+  if (s.files) h += `<div class="files">${s.files.map(([l,u])=>`<a href="${esc(u)}">${esc(l)}</a>`).join('')}</div>`;
+  return h + '</section>';
+}
+function drawProject(p){
+  const i = PROJECTS.indexOf(p), prev = PROJECTS[i-1], next = PROJECTS[i+1];
+  const secs = p.sections || [];
+  const max = p.compare ? Math.max(...p.compare.map(c=>c[1])) : 1;
+  $('#project').innerHTML = `
+    <div class="band ph"><div class="in">
+      <a class="back" href="#">← All work</a>
+      <div class="tags"><span>${esc(p.type)}</span><span>${esc(p.tickers)}</span><span>${esc(p.date)}</span></div>
+      <h1>${esc(p.title)}</h1>
+      ${p.verdict ? `<div class="verdict"><p>${esc(p.verdict)}</p>${p.compare ? `<div class="vbar">${p.compare.map((c,k)=>`<div class="bl"><span>${esc(c[0])}</span><i class="${k?'o':''}" style="width:${c[1]/max*100}%" aria-label="${esc(c[2])}"></i></div>`).join('')}<div class="bl"><span></span><span>${p.compare.map(c=>esc(c[2])).join(' vs ')}</span></div></div>` : ''}</div>` : ''}
+    </div></div>
+    ${p.keyFigures ? `<div class="band" style="padding-block:0"><div class="in kf">${p.keyFigures.map(([v,l])=>`<div><span class="big">${esc(v)}</span><span>${esc(l)}</span></div>`).join('')}</div></div>` : ''}
+    <div class="band"><div class="in body">
+      <nav class="toc" aria-label="On this page">${secs.map(s=>`<a href="#${esc(p.id)}" data-go="s-${slug(s.h)}">${esc(s.h)}</a>`).join('')}</nav>
+      <div>
+        ${p.sample ? `<p class="ph-note">Template: the numbers are real. Replace the text with your own write-up.</p>` : ''}
+        ${secs.length ? secs.map(section).join('') : `<p class="mute">Write-up on the way.</p>`}
+      </div>
+    </div></div>
+    <div class="band" style="padding-block:0 32px"><div class="in pager">
+      ${prev ? `<a href="#${esc(prev.id)}"><small>Previous</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}
+      ${next ? `<a href="#${esc(next.id)}"><small>Next</small><b>${esc(next.title)}</b></a>` : '<span></span>'}
+    </div></div>`;
+  document.title = `${p.title} · Ivan Luong`;
+}
+$('#project').addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault(); document.getElementById(a.dataset.go)?.scrollIntoView({behavior:'smooth'});
+});
+
+function route(){
+  const id = location.hash.slice(1);
+  const p = PROJECTS.find(x => x.id === id);
+  if (p) { document.body.classList.add('proj'); drawProject(p); scrollTo(0,0); }
+  else {
+    document.body.classList.remove('proj'); document.title = 'Ivan Luong research';
+    if (id) document.getElementById(id)?.scrollIntoView(); else scrollTo(0,0);
+  }
+}
+addEventListener('hashchange', route);
+drawList(); route();
+}
+</script>
+</body>
+</html>
