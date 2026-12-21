@@ -214,7 +214,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:4px}
           <h3>What I've done</h3>
           <ul>
             <li>Did the balance sheet forecasts for our team's Whitehaven Coal DCF at ASAM</li>
-            <li>Got into ASAM by pitching Paladin Energy</li>
+            <li>Pitched Paladin Energy and Whitehaven Coal</li>
             <li>Built a DCF on AdvanSix and an LBO on Estia Health in my own time</li>
             <li>Currently working through 10 ASX companies for my AI power project</li>
           </ul>
@@ -330,31 +330,85 @@ const PROJECTS = [
     ]
   },
   {
-    id:'advansix', type:'Valuation', date:'2026', title:'AdvanSix three-statement model and DCF',
-    tickers:'NYSE: ASIX', summary:'A three-statement model and DCF I built from scratch using SEC filings.',
-    figure:'−10%', figureLabel:'implied vs share price',
-    verdict:'I got US$18.83 a share. It was trading at US$20.97, so on my numbers it looks about 10% overpriced.',
-    compare:[['Implied value',18.83,'US$18.83'],['Share price',20.97,'US$20.97']],
-    keyFigures:[['US$18.83','Implied value per share'],['US$20.97','Share price'],['9.4%','WACC (CAPM)']],
-    sample:true,
+    id:"advansix", type:"Valuation", date:"Jul 2026", title:"AdvanSix three-statement model and DCF",
+    tickers:"NYSE: ASIX", summary:"A three-statement model and DCF I built from scratch using SEC filings.",
+    figure:"−10%", figureLabel:"implied vs share price",
+    verdict:"My DCF gives US$18.87 a share. It was trading at US$20.97 when I built it in July 2026, so on my numbers it looks about 10% overpriced.",
+    compare:[["Implied value",18.87,"US$18.87"],["Share price",20.97,"US$20.97"]],
+    keyFigures:[["US$18.87","Implied value per share"],["US$20.97","Share price (14 Jul 2026)"],["9.4%","WACC"],["4.8x","Implied EV / FY26 EBITDA, vs 5.7x at market"]],
     sections:[
-      {h:'Why this company', p:['What the company does and why you picked it, in two or three sentences.']},
-      {h:'Key assumptions', table:{head:['Driver','Assumption','Basis'],rows:[['WACC','9.4%','CAPM'],['Revenue growth','','Your basis'],['EBITDA margin','',''],['Capex (% of revenue)','',''],['Terminal growth','','']]}},
-      {h:'How the model works', steps:[['Historicals','Which years you used and where the numbers came from.'],['Income statement','How you forecast revenue and costs.'],['Balance sheet and cash flow','How you forecast working capital, capex and debt, and how you linked the three statements.'],['DCF','Free cash flow, WACC, terminal value, and how you got from enterprise value to a share price.']]},
-      {h:'Risks', p:['Which assumptions move the answer the most, and what would make you change your view.']},
-      {h:'What I would do differently', p:['What you\'d change if you built it again.']},
-      {h:'Files', files:[['Model (on request)','mailto:ivanluong38@gmail.com?subject=AdvanSix%20model']]}
+      {h:"Why this company", p:["AdvanSix makes nylon 6 resin and chemicals like ammonium sulfate fertiliser. I picked it to put my corporate finance units into practice, and because I wanted to see how a chemical engineering business looks from the financial side.",
+        "It was my first full model. I built the income statement, balance sheet and cash flow from five years of SEC filings (FY21–FY25), linked them together, then forecast three years and valued the business with a DCF."]},
+      {h:"What the history showed", list:[
+        "Revenue peaked at US$1,946m in FY22, then fell about 21% in FY23 and has been flat at around US$1.52bn since.",
+        "Gross margin dropped from about 16% to about 11%, so EBIT went from US$227m in FY22 to about US$60m.",
+        "Capex stayed high (US$116–134m a year in FY24–25) while earnings fell, which squeezes free cash flow."
+      ]},
+      {h:"Key assumptions", table:{head:["Driver","FY26E","FY27E","FY28E"],rows:[
+        ["Revenue growth","2.5%","3.0%","3.0%"],
+        ["Gross margin","11.0%","11.5%","12.0%"],
+        ["SG&A (% of revenue)","6.8%","6.7%","6.6%"],
+        ["Capex (% of revenue)","7.0%","6.5%","6.0%"],
+        ["D&A (% of revenue)","5.3%","5.4%","5.5%"],
+        ["Tax rate","22%","22%","22%"]
+      ]}},
+      {h:"How the valuation works", steps:[
+        ["Working capital","Receivables at 11.5%, inventory at 15.5% and payables at 18.7% of revenue, held flat from recent years."],
+        ["Free cash flow","EBIT less tax, plus D&A, less capex and the change in working capital. It grows from about US$23m in FY26 to US$57m in FY28 as margins recover and capex eases."],
+        ["WACC of 9.4%","Cost of equity 11.6% from CAPM (4.5% risk-free, beta 1.29, 5.5% market risk premium). After-tax cost of debt 3.2%. About 74% equity, 26% debt."],
+        ["Terminal value","2% growth after FY28. Discounted, it's US$607m of the US$705m enterprise value."],
+        ["Equity value","Enterprise value less US$215m of debt plus US$20m of cash gives US$509m, or US$18.87 a share on 27m shares."]
+      ]},
+      {h:"What moves the answer", list:[
+        "WACC half a point either way moves the value from about US$17.09 to US$20.84 a share.",
+        "Terminal growth of 1.5% to 2.5% gives about US$17.31 to US$20.58 at a 9.4% WACC.",
+        "Only the low-WACC, high-growth corners of the table get above today's price, so the result isn't just one assumption."
+      ]},
+      {h:"What I'd do differently", list:[
+        "Forecast five years, not three. About 86% of the value sits in the terminal value, which makes the answer very sensitive to the last year.",
+        "Forecast interest on the US$215m of debt. I set it to zero, which doesn't change the DCF but overstates net income.",
+        "Treat the lease liabilities (about US$166m) consistently in the equity bridge, and use one share count everywhere.",
+        "Tidy up the balance sheet so it balances exactly. It's out by about US$0.1m."
+      ]}
     ]
   },
   {
-    id:'estia', type:'LBO', date:'2026', title:'Estia Health take-private',
-    tickers:'ASX: EHE', summary:"A take-private LBO based on Bain Capital's real 2023 deal for the company.",
-    figure:'26.0%', figureLabel:'IRR · 3.2x MOIC',
-    verdict:'Put 4.5x EBITDA of debt on it, sell after five years, and you get 3.2x your money back. That\'s a 26.0% IRR.',
-    compare:[['Senior debt',3.5,'3.5x EBITDA'],['Subordinated',1.0,'1.0x EBITDA']],
-    keyFigures:[['26.0%','IRR'],['3.2x','MOIC'],['4.5x','Total debt / EBITDA'],['5 yrs','Hold period']],
+    id:"estia", type:"LBO", date:"Jul 2026", title:"Estia Health take-private",
+    tickers:"ASX: EHE", summary:"A take-private LBO based on Bain Capital's real 2023 deal for the company.",
+    figure:"25.4%", figureLabel:"IRR · 3.1x MOIC",
+    verdict:"If a buyer paid what Bain did (A$3.20 a share, about 7.6x EBITDA), funded it with 4.5x EBITDA of debt and sold after five years at the same multiple, the equity returns about 3.1x, or a 25.4% IRR.",
+    compare:[["Senior debt",406.35,"A$406m (3.5x)"],["Sub debt",116.1,"A$116m (1.0x)"],["Sponsor equity",397.5,"A$398m"]],
+    keyFigures:[["25.4%","IRR"],["3.1x","MOIC"],["7.6x","Entry and exit EV / EBITDA"],["4.5x","Debt / EBITDA at entry"]],
     sections:[
-      {h:'Debt structure', table:{head:['Tranche','x EBITDA'],rows:[['Senior','3.5x'],['Subordinated','1.0x'],['Total','4.5x']]}}
+      {h:"Why Estia", p:["Estia Health is an Australian aged care operator. Bain Capital took it private in December 2023 at A$3.20 a share, so I could size the entry off a real deal instead of guessing.",
+        "It also has the classic LBO profile: steady demand, government-backed funding, and earnings that were still recovering from COVID when Bain bought it. FY23 EBITDA was A$116m on A$754m of revenue, a 15.4% margin, below its pre-COVID level."]},
+      {h:"The deal", table:{head:["Item","A$m","x EBITDA"],rows:[
+        ["Equity at A$3.20 a share","838","7.2x"],
+        ["Refinance net debt","44","0.4x"],
+        ["Fees and minimum cash","38","0.3x"],
+        ["Senior debt (Term Loan B, 8.75%)","406","3.5x"],
+        ["Subordinated debt (11.5%)","116","1.0x"],
+        ["Sponsor equity","398","3.4x"]
+      ]}},
+      {h:"How the model works", steps:[
+        ["Operating case","Revenue growth steps down from 8% to 5% a year, and EBITDA margin recovers from 15.4% to 18.5%, still below Estia's pre-COVID 19–20%. EBITDA grows from A$116m to A$188m."],
+        ["Debt paydown","Senior debt amortises 5% a year, and all spare cash sweeps into paying it down. It falls from A$406m to A$80m. Net debt goes from 4.4x to about 1.0x EBITDA."],
+        ["Exit","Sell at the end of FY28 at the same 7.6x. That's an A$1,432m enterprise value and A$1,232m of equity after debt and fees."]
+      ]},
+      {h:"Where the return comes from", list:[
+        "EBITDA growth is worth about A$550m, the biggest part.",
+        "Paying down debt is worth about A$326m.",
+        "No multiple expansion. I kept the exit multiple equal to the entry so the return doesn't rely on selling for more."
+      ]},
+      {h:"What moves the answer", list:[
+        "Entry and exit multiple: paying 6.6x instead of 7.6x lifts the IRR by about 9 points. Selling at 6.6x instead cuts it by about 4.",
+        "Leverage: each extra half-turn of debt adds roughly 2–3 points of IRR, until interest starts slowing the paydown."
+      ]},
+      {h:"What I'd do differently", list:[
+        "My first version showed 26.0% and 3.2x, because the model started with A$10m of cash that nothing paid for. Funding it properly in sources and uses gives 25.4% and 3.1x.",
+        "I left out growth capex on new beds and the refundable deposits that fund it. A real model on aged care would need both.",
+        "Interest is charged on opening balances to avoid a circular reference, which slightly overstates interest each year."
+      ]}
     ]
   },
   {
@@ -415,7 +469,7 @@ const PROJECTS = [
   {
     id:"paladin", type:"Pitch", date:"Jul 2026 · updated Dec 2026", title:"Paladin Energy",
     tickers:"ASX: PDN",
-    summary:"The stock I pitched to get into ASAM. The restart worked in FY26, but the shares have since fallen about 40%. Here's what changed.",
+    summary:"A stock pitch on a uranium miner. The restart worked in FY26, but the shares have since fallen about 40%. Here's what changed.",
     figure:"−41%", figureLabel:"share price, 26 Aug to 17 Dec 2026",
     verdict:"I pitched Paladin in July because it restarted an existing mine just as AI started pushing up nuclear demand. FY26 delivered on that. Since then a weak September quarter, a A$525m equity raise and a sell-off across uranium stocks have taken the shares from A$12.57 to about A$7.39, even with long-term uranium prices at a record. Whether that's an opportunity is what my uranium NAV needs to answer.",
     compare:[["FY26 margin",26.7,"US$26.7/lb"],["Sep-26 quarter",17.8,"US$17.8/lb"]],
@@ -528,7 +582,7 @@ $('#floaters').innerHTML = FL.map(([t,x,y,s,c],i) =>
 /* project cards: short card text, so the grid is quick to scan */
 const CARD = {
   "advansix":            ["AdvanSix", "Three-statement model + DCF", "My DCF says it's about 10% overpriced."],
-  "estia":               ["Estia Health", "LBO", "A take-private like Bain's 2023 deal returns 26% a year."],
+  "estia":               ["Estia Health", "LBO", "A take-private like Bain's 2023 deal returns about 25% a year."],
   "whitehaven":          ["Whitehaven Coal", "Team DCF at ASAM", "A buy with a A$9.10 target. I built the balance sheet."],
   "paladin":             ["Paladin Energy", "Stock pitch", "The restart worked, but the shares have fallen 41% since August."],
   "origin-data-centres": ["Origin Energy", "Research note", "Why data centres barely show up in Origin's results, and why that could change."]
