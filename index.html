@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ivan Luong research</title>
-<meta name="claude:search" content="A black-and-white personal finance portfolio site for posting valuation models, stock pitches and research notes. Visitors browse a ruled ledger of projects and open each one as a full write-up with key figures, assumptions, method and risks. Styled like a stark annual report: condensed headlines, hairline rules, solid black panels.">
+<meta name="claude:search" content="A black-and-white personal finance portfolio for valuation models, stock pitches and research notes. Visitors browse a grid of project cards with big headline figures and open each one as a full write-up with key figures, assumptions, method and risks. Styled on grid paper with heavy sans headings, serif italic accents and blocky cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:light-dark(#5c5c5c,#a3a3a3);--rule:light-dark(#000,#fff);--hair:light-dark(#d4d4d4,#333)}
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#5e5e5e,#a6a6a6);--rule:light-dark(#0b0b0b,#f4f4f4);--hair:light-dark(#dcdcdc,#2c2c2c);--grid:light-dark(#ececec,#181818);--card:light-dark(#e9e9e9,#1c1c1c);--card2:light-dark(#fff,#141414)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",Helvetica,Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,Arial,sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.035em}
+.serif,em.s{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em}
+em.s{font-style:italic}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;color:var(--mute)}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 p{max-width:66ch;margin:0 0 14px}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
 .mute{color:var(--mute)}
 .scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -29,23 +33,24 @@ p{max-width:66ch;margin:0 0 14px}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule)}
-header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:12px max(5vw,16px)}
-header .in{max-width:none}
-.mark{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;text-decoration:none;line-height:1}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px}
-nav a{text-decoration:none;padding:10px 0;font-size:15px}
-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:600px){header{position:static}nav{gap:0 18px}nav a{padding:8px 0}}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+header .bar{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+header nav{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-size:15px}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg)!important;font-weight:600;font-size:14px;text-decoration:none}
+.pill:hover{text-decoration:none!important;opacity:.85}
+@media(max-width:600px){header{position:static}header nav .opt{display:none}}
 </style>
 <header>
-  <div class="in">
+  <div class="bar">
     <a class="mark" href="#">Ivan Luong</a>
     <nav aria-label="Site">
-      <a href="#">Work</a>
-      <a href="#ai-power">Current research</a>
-      <a href="#about">About</a>
+      <a class="opt" href="#work">Work</a>
+      <a class="opt" href="#about">About</a>
       <a href="https://www.linkedin.com/in/ivanluong1528">LinkedIn</a>
+      <a class="pill" href="mailto:ivanluong38@gmail.com">Get in touch</a>
     </nav>
   </div>
 </header>
@@ -53,87 +58,106 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 <main id="home">
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:2px solid var(--rule)}
-.hero .txt{padding:clamp(36px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-.hero h1{font-size:clamp(52px,9vw,128px);line-height:.9}
-.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:0}
-.panel{background:var(--ink);color:var(--bg);padding:clamp(24px,3vw,40px) max(5vw,16px) 0 clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:18px;text-decoration:none}
-.panel h2{font-size:clamp(28px,3.4vw,44px);max-width:16ch}
-.panel p{margin:0;font-size:15px;opacity:.8;max-width:44ch}
-.stairs{display:flex;align-items:flex-end;gap:6px;height:clamp(200px,28vw,330px);margin-top:auto;margin-right:calc(-1*max(5vw,16px))}
-.stairs div{flex:1;border:1.5px solid var(--bg);border-bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font:600 13px "Instrument Sans",sans-serif}
+.hero{position:relative;min-height:min(78vh,760px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:80px 16px 64px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,var(--bg) 35%,transparent 100%);pointer-events:none}
+.hero .c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(64px,9vw,104px);line-height:1;letter-spacing:-.02em}
+.logo span{font-style:italic}
+.name{font-size:13px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;margin:0;padding-left:.42em}
+.tagline{margin:4px 0 0;padding:12px 22px;border-radius:999px;background:var(--card2);box-shadow:0 0 0 1px var(--hair);font-size:15.5px;color:var(--mute);max-width:none}
+.down{position:absolute;bottom:26px;left:0;right:0;z-index:2;text-align:center;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.fl{position:absolute;z-index:1;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;color:var(--mute);opacity:.38;white-space:nowrap;animation:drift 9s ease-in-out infinite alternate}
+.fl.b{font-family:"Inter Tight",sans-serif;font-style:normal;font-weight:800;opacity:.18}
+@keyframes drift{to{transform:translate(10px,-14px) rotate(-3deg)}}
+@media(max-width:600px){.fl.h{display:none}}
+</style>
+<section class="hero paper" aria-label="Introduction">
+  <div id="floaters" aria-hidden="true"></div>
+  <div class="c">
+    <div class="logo" aria-hidden="true">[<span>IL</span>]</div>
+    <p class="name">Ivan Luong</p>
+    <p class="tagline">Finance and chemical engineering at Monash.</p>
+  </div>
+  <a class="down" href="#intro">See my work ↓</a>
+</section>
+
+<style>
+.intro .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.intro h2{font-size:clamp(44px,6.4vw,84px)}
+.intro h2 em{display:block;font-weight:600}
+.intro p:not(.eyebrow){font-size:clamp(17px,1.5vw,19px);margin:0}
+@media(max-width:820px){.intro .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band intro" id="intro">
+  <div class="in">
+    <div>
+      <p class="eyebrow">Equity research / Melbourne</p>
+      <h2>Ten companies.<em class="s">One question.</em></h2>
+    </div>
+    <p>Hi, I'm Ivan. Right now I'm working out who actually makes money from AI's demand for electricity, and whether it's already in the share prices. Everything I've built so far is below.</p>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,34px);background:var(--card);color:var(--ink);text-decoration:none;min-height:340px;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card.w{background:var(--card2);box-shadow:inset 0 0 0 1px var(--hair)}
+.card.k{background:var(--ink);color:var(--bg)}
+.card.k .eyebrow,.card.k .lab,.card.k .sum{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:clamp(32px,3.6vw,46px)}
+.card .sum{margin:0;color:var(--mute);max-width:44ch}
+.card .num{margin-top:auto;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(46px,5.6vw,72px);line-height:1;letter-spacing:-.03em}
+.card .lab{font-size:14px;color:var(--mute);margin:-4px 0 0}
+.card .go{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:6px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);font-weight:600;font-size:15px}
+.card .go u{text-underline-offset:4px}
+.card .go b{font-size:22px;font-weight:400}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;min-height:420px}
+.feat .l{display:flex;flex-direction:column;gap:12px}
+.stairs{display:flex;align-items:flex-end;gap:6px;height:100%;min-height:220px}
+.stairs div{flex:1;border:1.5px solid var(--bg);border-bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:13px;font-weight:600}
 .stairs .done{background:var(--bg);color:var(--ink)}
 .stairs .wip{border-width:3px;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--bg) 35%,transparent) 6px 7px)}
-.stairs .todo{border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:color-mix(in srgb,var(--bg) 55%,transparent)}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;opacity:.85}
+.stairs .todo{border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:color-mix(in srgb,var(--bg) 50%,transparent)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;opacity:.8}
 .key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1.5px solid currentColor}
 .key .k1::before{background:currentColor}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stairs{margin-right:calc(-1*max(5vw,16px))}}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.stairs{height:200px}.card{min-height:0}}
 </style>
-<section class="hero">
-  <div class="txt">
-    <h1>Ivan<br>Luong</h1>
-    <p class="lede">Hi, I'm Ivan. I study chemical engineering and finance at Monash, and this is where I keep the models and stock pitches I've worked on. Most of them are on ASX energy and resources companies.</p>
-  </div>
-  <a class="panel" href="#ai-power" aria-label="Current research: power for AI data centres">
-    <h2>Power for AI data centres</h2>
-    <p>What I'm working on now. AI data centres need a huge amount of power, and I wanted to see which ASX companies actually make money from that. I'm going through 10 of them and building the models as I go.</p>
-    <div class="key"><span class="k1">Published</span><span>In progress</span></div>
-    <div class="stairs" id="stairs"></div>
-  </a>
-</section>
-
-<style>
-.ledger h2{font-size:clamp(34px,4.4vw,52px)}
-.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;padding-bottom:18px;border-bottom:2px solid var(--rule)}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,11em);gap:6px 28px;padding:22px 0;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
-.row:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.row h3{font-size:clamp(24px,2.6vw,32px)}
-.row .meta{font-size:14px;color:var(--mute)}
-.row .sum{margin:6px 0 0;font-size:15.5px}
-.fig{text-align:right}
-.fig .big{font-size:clamp(30px,3.6vw,44px);display:block}
-.fig small{font-size:13px;color:var(--mute)}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.fig{text-align:left}}
-</style>
-<section class="band ledger">
+<section class="band" id="work" style="padding-top:0">
   <div class="in">
-    <div class="lhead">
-      <h2>Work</h2>
-      <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
-    </div>
-    <div id="list"></div>
+    <div class="cards" id="list"></div>
   </div>
 </section>
 
 <style>
-.about{border-top:2px solid var(--rule)}
+.about{border-top:1px solid var(--hair)}
 .about .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,72px);align-items:start}
-.photo{aspect-ratio:4/5;background:var(--ink);color:var(--bg);display:grid;place-items:center;overflow:hidden;position:relative}
+.photo{aspect-ratio:4/5;background:var(--card);color:var(--mute);display:grid;place-items:center;overflow:hidden;position:relative}
 .photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block}
-.photo span{font-size:14px;opacity:.7}
+.photo span{font-size:14px}
 .about h2{font-size:clamp(40px,5vw,64px)}
-.about .sub{font-size:17px;color:var(--mute);margin:8px 0 22px}
-.spec{display:grid;grid-template-columns:8.5em minmax(0,1fr);border-top:1.5px solid var(--rule);margin:0}
-.spec dt,.spec dd{padding:12px 0;border-bottom:1px solid var(--hair);margin:0}
-.spec dt{font-size:14px;color:var(--mute)}
+.about .sub{font-size:17px;color:var(--mute);margin:10px 0 24px}
+.spec{display:grid;grid-template-columns:9.5em minmax(0,1fr);margin:0}
+.spec dt,.spec dd{padding:13px 0;border-top:1px solid var(--hair);margin:0}
+.spec dt{font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);padding-top:16px}
 .spec dd{font-weight:600}
-.spec dd small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
-.pts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 40px;margin-top:28px}
+.spec dd small{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
+.pts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 40px;margin-top:32px}
 .pts h3{font-size:24px;margin-bottom:8px}
 .pts ul{margin:0;padding:0;list-style:none}
 .pts li{padding:7px 0 7px 22px;position:relative;font-size:15.5px;border-bottom:1px solid var(--hair)}
 .pts li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--ink)}
 @media(max-width:820px){.about .in{grid-template-columns:minmax(0,1fr)}.photo{max-width:min(260px,70%)}.pts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.spec{grid-template-columns:minmax(0,1fr)}.spec dt{border-top:1px solid var(--hair);padding-bottom:0}.spec dd{border-top:0;padding-top:4px}}
 </style>
 <section class="band about" id="about">
   <div class="in">
     <div class="photo"><img src="photo.jpg" alt="Ivan Luong" onerror="this.remove()"><span>Photo</span></div>
     <div>
-      <h2>About</h2>
+      <p class="eyebrow">About me</p>
+      <h2>Meet Ivan.</h2>
       <p class="sub">Third year at Monash. I want to end up in investment banking.</p>
       <dl class="spec">
         <dt>Studying</dt><dd>Engineering (Honours) and Commerce, Monash University<small>Chemical engineering and finance · finishing Dec 2028</small></dd>
@@ -167,15 +191,14 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
   </div>
 </section>
 </main>
-
 <style>
 #project{display:none}
 body.proj #home{display:none}body.proj #project{display:block}
-.ph{border-bottom:2px solid var(--rule)}
+.ph{border-bottom:1px solid var(--hair)}
 .back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;margin-bottom:18px}
 .back:hover{text-decoration:underline}
 .ph .tags{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:14px}
-.ph h1{font-size:clamp(42px,6.4vw,84px);max-width:16ch}
+.ph h1{font-size:clamp(44px,6.6vw,88px);max-width:16ch}
 .verdict{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;margin-top:clamp(26px,3vw,40px);background:var(--ink);color:var(--bg)}
 .verdict p{margin:0;padding:clamp(20px,3vw,36px);font-size:clamp(19px,2vw,24px);line-height:1.35;max-width:none}
 .vbar{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;border-left:1.5px solid var(--bg)}
@@ -183,12 +206,12 @@ body.proj #home{display:none}body.proj #project{display:block}
 .vbar .bl i{display:block;height:26px;background:var(--bg)}
 .vbar .bl i.o{background:transparent;border:1.5px solid var(--bg)}
 @media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}.vbar{border-left:0;border-top:1.5px solid var(--bg)}}
-.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-bottom:2px solid var(--rule)}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-bottom:1px solid var(--hair)}
 .kf div{padding:20px 20px 20px 0;border-right:1px solid var(--hair)}
 .kf div:last-child{border-right:0}
 .kf .big{font-size:clamp(34px,4vw,52px);display:block}
 .kf span{font-size:14px;color:var(--mute)}
-.kf span.big{color:var(--ink);font-size:clamp(30px,4vw,52px)}
+.kf span.big{color:var(--ink);font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.03em;font-size:clamp(30px,4vw,50px)}
 @media(max-width:600px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf div{border-right:0;border-bottom:1px solid var(--hair);padding:14px 12px 14px 0}}
 .body{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:24px 56px}
 .toc{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:15px}
@@ -197,13 +220,14 @@ body.proj #home{display:none}body.proj #project{display:block}
 .body section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--hair)}
 .body section:last-child{border-bottom:0}
 .body h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px;max-width:22ch}
+.ph .eyebrow{margin-bottom:12px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top}
 th{font-weight:600;border-bottom:1.5px solid var(--rule)}
 td.n,th.n{text-align:right}
 ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
-ol.steps li::before{content:counter(s);font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:26px;line-height:1}
+ol.steps li::before{content:counter(s);font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;line-height:1}
 ol.steps b{display:block}
 .ph-note{font-size:14px;color:var(--mute);border-left:2px solid var(--rule);padding-left:12px;margin:0 0 18px}
 ul.bul{list-style:none;padding:0;margin:0 0 14px;max-width:70ch}
@@ -213,22 +237,24 @@ ul.src{padding-left:1.1em;margin:0 0 12px;font-size:15px}ul.src li{margin:4px 0}
 .files{display:flex;flex-wrap:wrap;gap:10px}
 .files a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-size:15px}
 .files a:hover{background:var(--ink);color:var(--bg)}
-.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--rule)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--hair)}
 .pager a{padding:22px 0;text-decoration:none}
 .pager a:last-child{text-align:right}
 .pager small{display:block;font-size:13px;color:var(--mute)}
-.pager b{font-family:"Sofia Sans Condensed",sans-serif;font-size:24px}
+.pager b{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
 @media(max-width:820px){.body{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 16px}.toc a{border:0}}
 </style>
 <article id="project" aria-live="polite"></article>
 
 <style>
-footer{border-top:2px solid var(--rule)}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:14px}
+footer{border-top:1px solid var(--hair)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer nav a{text-decoration:none}footer nav a:hover{text-decoration:underline}
 </style>
-<footer class="band">
+<footer class="band" style="padding-block:32px">
   <div class="in">
-    <span>Email ivanluong38@gmail.com · <a href="https://www.linkedin.com/in/ivanluong1528">LinkedIn</a></span>
+    <nav aria-label="Footer"><a href="#">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="https://www.linkedin.com/in/ivanluong1528">LinkedIn</a><span>ivanluong38@gmail.com</span></nav>
     <span class="mute">My own work for learning, not investment advice. © 2026 Ivan Luong</span>
   </div>
 </footer>
@@ -238,7 +264,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 /* ============================================================
    HOW TO ADD A PROJECT
    Copy one object in PROJECTS, give it a new id (letters, digits,
-   hyphens), fill the fields, and it appears in the ledger with its
+   hyphens), fill the fields, and it appears as a card with its
    own page at #your-id. Any field you leave out is skipped.
    ============================================================ */
 
@@ -453,31 +479,39 @@ const PROJECTS = [
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* hero staircase */
-$('#stairs').innerHTML = LADDER.map(([n,s],i) =>
-  `<div class="${s}" style="height:${18+i*9}%" title="${esc(n)}">${i+1}</div>`).join('');
+/* floating tickers in the hero */
+const FL = [['NXT',8,18,30],['PDN',84,14,44,'b'],['ORG',90,58,26],['WHC',12,70,40,'b'],['AGL',22,40,22,'h'],['IFT',74,80,24],['GMG',6,90,28,'h'],['WDS',68,30,20,'h'],['STO',34,86,22,'h'],['BOE',80,40,30,'b h'],['DYL',46,12,20,'h'],['DCF',58,88,34,'b h'],['LBO',28,14,26,'b h'],['NAV',94,86,22,'h']];
+$('#floaters').innerHTML = FL.map(([t,x,y,s,c],i) =>
+  `<span class="fl ${c||''}" style="left:${x}%;top:${y}%;font-size:${s}px;animation-delay:-${i*0.7}s">${t}</span>`).join('');
 
-/* ledger */
-const types = ['All', ...new Set(PROJECTS.map(p => p.type))];
-let filter = 'All';
-try { filter = localStorage.getItem('il-filter') || 'All'; } catch(e) {}
-if (!types.includes(filter)) filter = 'All';
-
-function drawList(){
-  $('#filters').innerHTML = types.map(t =>
-    `<button type="button" data-t="${esc(t)}" aria-pressed="${t===filter}">${esc(t)}</button>`).join('');
-  $('#list').innerHTML = PROJECTS.filter(p => filter==='All' || p.type===filter).map(p => `
-    <a class="row" href="#${esc(p.id)}">
-      <div class="meta">${esc(p.type)}<br>${esc(p.date)}</div>
-      <div><h3>${esc(p.title)}</h3><div class="meta">${esc(p.tickers)}</div><p class="sum">${esc(p.summary)}</p></div>
-      <div class="fig"><span class="big">${esc(p.figure)}</span><small>${esc(p.figureLabel)}</small></div>
-    </a>`).join('');
+/* project cards */
+const shade = ['', 'w', '', 'k', 'w'];
+function drawCards(){
+  $('#list').innerHTML = PROJECTS.map((p,i) => {
+    if (i === 0) return `
+    <a class="card k wide feat" href="#${esc(p.id)}">
+      <div class="l">
+        <p class="eyebrow">Current research / ${esc(p.date)}</p>
+        <h3>${esc(p.title)}.</h3>
+        <p class="sum">${esc(p.summary)}</p>
+        <div class="num">${esc(p.figure)}</div><p class="lab">${esc(p.figureLabel)}</p>
+        <div class="key"><span class="k1">Published</span><span>In progress</span></div>
+        <div class="go"><u>Read the plan</u><b>↗</b></div>
+      </div>
+      <div class="stairs" aria-label="Model ladder progress">${LADDER.map(([n,s],k) =>
+        `<div class="${s}" style="height:${18+k*9}%" title="${esc(n)}">${k+1}</div>`).join('')}</div>
+    </a>`;
+    const last = i === PROJECTS.length-1 && (PROJECTS.length-1) % 2 === 1;
+    return `
+    <a class="card ${shade[(i-1)%shade.length]} ${last?'wide':''}" href="#${esc(p.id)}">
+      <p class="eyebrow">${esc(p.type)} / ${esc(p.tickers.length>24?p.tickers.split(' · ')[0]:p.tickers)}</p>
+      <h3>${esc(p.title)}.</h3>
+      <p class="sum">${esc(p.summary)}</p>
+      <div class="num">${esc(p.figure)}</div><p class="lab">${esc(p.figureLabel)}</p>
+      <div class="go"><u>Read the write-up</u><b>↗</b></div>
+    </a>`;
+  }).join('');
 }
-$('#filters').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  filter = b.dataset.t; try { localStorage.setItem('il-filter', filter); } catch(e) {}
-  drawList();
-});
 addEventListener('claude:export', e => e.detail.setRows('#list', PROJECTS.map(p => ({Type:p.type, Date:p.date, Title:p.title, Tickers:p.tickers, Summary:p.summary, Figure:`${p.figure} ${p.figureLabel}`}))));
 
 /* project page */
@@ -503,7 +537,7 @@ function drawProject(p){
   $('#project').innerHTML = `
     <div class="band ph"><div class="in">
       <a class="back" href="#">← All work</a>
-      <div class="tags"><span>${esc(p.type)}</span><span>${esc(p.tickers)}</span><span>${esc(p.date)}</span></div>
+      <p class="eyebrow">${esc(p.type)} / ${esc(p.tickers)} / ${esc(p.date)}</p>
       <h1>${esc(p.title)}</h1>
       ${p.verdict ? `<div class="verdict"><p>${esc(p.verdict)}</p>${p.compare ? `<div class="vbar">${p.compare.map((c,k)=>`<div class="bl"><span>${esc(c[0])}</span><i class="${k?'o':''}" style="width:${c[1]/max*100}%" aria-label="${esc(c[2])}"></i></div>`).join('')}<div class="bl"><span></span><span>${p.compare.map(c=>esc(c[2])).join(' vs ')}</span></div></div>` : ''}</div>` : ''}
     </div></div>
@@ -536,8 +570,9 @@ function route(){
   }
 }
 addEventListener('hashchange', route);
-drawList(); route();
+drawCards(); route();
 }
 </script>
 </body>
 </html>
+
