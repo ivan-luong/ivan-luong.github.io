@@ -704,6 +704,12 @@ addEventListener('hashchange', route);
 drawCards(); route(); animate(document);
 }
 </script>
+<script>
+window.goatcounter={no_onload:true};
+function gcCount(){if(window.goatcounter&&window.goatcounter.count){goatcounter.count({path:location.pathname+(location.hash&&location.hash!=='#toggle-goatcounter'?location.hash:'')});}}
+addEventListener('hashchange',gcCount);
+</script>
+<script data-goatcounter="https://ivanluong.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="gcCount()"></script>
 </body>
 </html>
 
