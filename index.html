@@ -258,7 +258,8 @@ body.proj #home{display:none}body.proj #project{display:block}
 .toc a{text-decoration:none;padding:6px 0;border-bottom:1px solid var(--hair)}
 .toc a:hover{text-decoration:underline}
 .body section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--hair)}
-.chart{margin:4px 0 28px}.chart .ct{font-weight:600;margin:0 0 10px}.chart svg{width:100%;height:auto;display:block;overflow:visible}.chart text{font:12px/1 inherit;font-family:inherit;fill:var(--mute)}.chart .lbl{fill:var(--ink);font-weight:600}.chart .src{font-size:13px;color:var(--mute);margin:8px 0 0}
+.numt th+th,.numt td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.numt th:last-child,.numt td:last-child{padding-right:0}@media(max-width:600px){.numt{font-size:13px}.numt th,.numt td{padding:9px 10px 9px 0}.numt th:first-child,.numt td:first-child{position:sticky;left:0;z-index:1;background:var(--bg);min-width:7.5em;max-width:9.5em}}
+.scroll:has(.numt)+p{margin-top:18px}.chart{margin:4px 0 28px}.chart .ct{font-weight:600;margin:0 0 10px}.chart svg{width:100%;height:auto;display:block;overflow:visible}.chart text{font:12px/1 inherit;font-family:inherit;fill:var(--mute)}.chart .lbl{fill:var(--ink);font-weight:600}.chart .src{font-size:13px;color:var(--mute);margin:8px 0 0}
 .body section:last-child{border-bottom:0}
 .body h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px;max-width:22ch}
 .ph .eyebrow{margin-bottom:12px}
@@ -612,7 +613,7 @@ const PROJECTS = [
         "p": [
           "My base case, A$m unless stated:"
         ],
-        "table": {
+        "table": {"num": true, 
           "head": [
             "A$m",
             "FY27",
@@ -694,7 +695,7 @@ const PROJECTS = [
         "p": [
           "How much FY28 headroom (A$111m in the base case) changes when one assumption moves, A$m:"
         ],
-        "table": {
+        "table": {"num": true, 
           "head": [
             "Change to one assumption",
             "Change in FY28 headroom"
@@ -904,7 +905,7 @@ function section(s){
   let h = `<section id="s-${slug(s.h)}"><h2>${esc(s.h)}</h2>`;
   if (s.chart) h += lineChart(s.chart);
   (s.p||[]).forEach(t => h += `<p>${esc(t)}</p>`);
-  if (s.table) h += `<div class="scroll"><table class="stack"><thead><tr>${s.table.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${
+  if (s.table) h += `<div class="scroll"><table class="${s.table.num?'numt':'stack'}"><thead><tr>${s.table.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${
     s.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c?esc(c):'<span class="mute">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if (s.steps) h += `<ol class="steps">${s.steps.map(([b,t])=>`<li><div><b>${esc(b)}</b>${esc(t)}</div></li>`).join('')}</ol>`;
   if (s.ladder) h += `<ol class="steps">${LADDER.map(([n,st])=>`<li><div><b>${esc(n)}</b><span class="mute">${st==='done'?'Published':st==='wip'?'In progress':'To come'}</span></div></li>`).join('')}</ol>`;
