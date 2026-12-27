@@ -311,7 +311,7 @@ footer nav a{text-decoration:none}footer nav a:hover{text-decoration:underline}
    ============================================================ */
 
 const LADDER = [ // status: done | wip | todo
-  ['Sector primer','wip'],['Trading comps','done'],['NEXTDC 3-statement + DCF','done'],
+  ['Sector primer','done'],['Trading comps','done'],['NEXTDC 3-statement + DCF','done'],
   ['AGL debt capacity','done'],['Uranium NAV','todo'],['Origin SOTP','todo'],
   ['Rate sensitivity','todo'],['Merger model','todo'],['LBO','todo'],['Research notes','todo']
 ];
@@ -323,7 +323,7 @@ const PROJECTS = [
     summary:'Everyone\'s talking about AI. I wanted to know which ASX companies actually make money from the power it needs.',
     figure:'10', figureLabel:'companies covered',
     verdict:'Still a work in progress. As I finish each model I\'ll add the write-up here, so there\'ll be more soon.',
-    keyFigures:[['10','ASX companies'],['10','models in the ladder'],['3','published so far']],
+    keyFigures:[['10','ASX companies'],['10','models in the ladder'],['4','published so far']],
     sections:[
       {h:'The question', p:['AI data centres run all day, every day, and use a huge amount of electricity. Someone has to supply it, so I\'m trying to work out who actually benefits. Is it the data centre owners, the power companies selling to them, gas producers, or uranium miners? And has the market already priced it in?']},
       {h:'Coverage', table:{head:['Group','Companies'],rows:[['Data centres','NEXTDC (NXT), Infratil (IFT), Goodman (GMG)'],['Generators and retailers','Origin (ORG), AGL (AGL)'],['Gas','Woodside (WDS), Santos (STO)'],['Uranium','Paladin (PDN), Boss (BOE), Deep Yellow (DYL)']]}},
@@ -576,25 +576,25 @@ const PROJECTS = [
     "date": "Dec 2026",
     "title": "AGL Energy debt capacity",
     "tickers": "ASX: AGL",
-    "summary": "How much longer can AGL keep borrowing before its Baa2 rating is at risk? About two years, and cash conversion decides the timing more than earnings.",
+    "summary": "How much longer can AGL keep borrowing before its Baa2 rating is at risk? Two to three years, and cash conversion decides the timing more than earnings.",
     "figure": "FY29",
-    "figureLabel": "FFO/net debt falls below 25%",
-    "verdict": "AGL can keep borrowing to pay for its battery build and its dividend for about two more years before its main credit metric, funds from operations (FFO) relative to net debt, falls below the level a Baa2 rating needs. In my base case this happens in FY29, and the room before then is thin, with FY28 headroom of only A$111m. An unexpected 1.4% drop in FY27's EBITDA relative to its A$2,050m midpoint guidance would use up all of that headroom.",
+    "figureLabel": "FFO/net debt reaches the 22% limit",
+    "verdict": "AGL can keep borrowing to pay for its battery build and its dividend for two to three more years before its main credit metric, funds from operations (FFO) relative to net debt, falls to 22%, which is Moody's tolerance for AGL's Baa2 rating. In my base case AGL reaches this limit in FY29 and is clearly past it by FY30, with FY28 headroom of A$525m. An unexpected 5.9% drop in FY27's EBITDA relative to its A$2,050m midpoint guidance would use up all of that headroom, and a drop of that size is still within AGL's guidance range.",
     "keyFigures": [
       [
         "FY29",
-        "FFO/net debt falls below 25%"
+        "FFO/net debt reaches the 22% limit"
       ],
       [
-        "A$111m",
+        "A$525m",
         "FY28 headroom"
       ],
       [
         "~A$740m",
-        "Funding gap a year"
+        "Funding gap in FY27, rising from FY28"
       ],
       [
-        "26%",
+        "13%",
         "EBITDA yield the new assets need"
       ]
     ],
@@ -602,18 +602,54 @@ const PROJECTS = [
       {
         "h": "The short version",
         "p": [
-          "A more useful finding is what decides the timing in which headroom reaches zero. It is not mainly EBITDA, it is how much of AGL's earnings turn into cash. As such, to protect its rating AGL will likely need to slow down its capex, bring in partners or give something up for shareholders, as its new batteries are unlikely to earn enough on their own."
+          "The FY28 headroom figure includes AGL's share of the A$5bn renewables platform it announced on 24 December 2026, where I estimate its 20% stake adds about A$350m of spending from FY28 to FY31. Without the platform, FY28 headroom would be A$613m.",
+          "A more useful finding is what decides the timing in which headroom reaches zero. It is not mainly EBITDA, it is how much of AGL's earnings turn into cash. As such, to protect its rating AGL will likely need to slow down its capex, bring in partners for its batteries as well as its wind farms or give something up for shareholders, as its new batteries would only just earn enough on paper, and part of their earnings is replacing coal."
         ]
       },
       {
         "h": "The numbers",
-        "chart": {"title": "Net debt overtakes debt capacity in FY29 (A$m)", "labels": ["FY27","FY28","FY29","FY30","FY31"], "min": 3000, "max": 7000, "step": 1000,
-          "series": [{"name": "Net debt", "values": [3601,4358,5134,5929,6745]}, {"name": "Debt capacity", "values": [4384,4469,4555,4642,4731]}],
-          "mark": "Breach: FY29", "source": "Source: my AGL debt capacity model, base case; AGL FY26 results. Debt capacity is the most net debt AGL can carry while passing all four Baa2 tests."},
+        "chart": {
+          "title": "Net debt overtakes debt capacity in FY29 (A$m)",
+          "labels": [
+            "FY27",
+            "FY28",
+            "FY29",
+            "FY30",
+            "FY31"
+          ],
+          "min": 3000,
+          "max": 8000,
+          "step": 1000,
+          "series": [
+            {
+              "name": "Net debt",
+              "values": [
+                3601,
+                4446,
+                5312,
+                6200,
+                7109
+              ]
+            },
+            {
+              "name": "Debt capacity",
+              "values": [
+                4877,
+                4971,
+                5067,
+                5164,
+                5263
+              ]
+            }
+          ],
+          "mark": "Limit reached: FY29",
+          "source": "Source: my AGL debt capacity model, base case; AGL FY26 results. Debt capacity is the most net debt AGL can carry while passing all four tests."
+        },
         "p": [
           "My base case, A$m unless stated:"
         ],
-        "table": {"num": true, 
+        "table": {
+          "num": true,
           "head": [
             "A$m",
             "FY27",
@@ -626,76 +662,77 @@ const PROJECTS = [
             [
               "Forecast net debt",
               "3,601",
-              "4,358",
-              "5,134",
-              "5,929",
-              "6,745"
+              "4,446",
+              "5,312",
+              "6,200",
+              "7,109"
             ],
             [
               "Debt capacity",
-              "4,384",
-              "4,469",
-              "4,555",
-              "4,642",
-              "4,731"
+              "4,877",
+              "4,971",
+              "5,067",
+              "5,164",
+              "5,263"
             ],
             [
               "Headroom",
-              "783",
-              "111",
-              "(579)",
-              "(1,287)",
-              "(2,014)"
+              "1,275",
+              "525",
+              "(245)",
+              "(1,035)",
+              "(1,846)"
             ],
             [
-              "FFO / net debt (limit 25%)",
+              "FFO / net debt (limit 22%)",
               "34%",
               "27%",
-              "23%",
-              "20%",
-              "17%"
+              "22%",
+              "19%",
+              "16%"
             ],
             [
-              "Gearing (limit 45%)",
+              "Gearing (limit 50%)",
               "39%",
-              "43%",
-              "46%",
-              "49%",
-              "51%"
+              "44%",
+              "47%",
+              "50%",
+              "53%"
             ],
             [
               "Net debt / EBITDA (limit 3.0x)",
               "1.8x",
               "2.1x",
-              "2.4x",
-              "2.8x",
-              "3.1x"
+              "2.5x",
+              "2.9x",
+              "3.3x"
             ]
           ]
         },
         "after": [
-          "FFO/net debt is the first to break, falling to 23% in FY29. Gearing also passes 45% in the same year, whilst leverage, the ratio most investors quote, only passes 3.0x in FY31, which can make AGL look safer than it actually is. In addition, if the A$872m of lease liabilities not already included in AGL's net debt is counted as debt, which rating agencies usually do, AGL is already at its limit in FY27."
+          "FFO/net debt is the first to reach its limit, at 22% in FY29. The actual ratio that year is 22.2%, but headroom is already negative because my debt capacity assumes a full year of interest on the closing debt. As such, FY29 is borderline and FY30 is the clear breach. Gearing passes 50% in FY30, whilst leverage, the ratio most investors quote, only passes 3.0x in FY31, which can make AGL look safer than it actually is. In addition, if the A$872m of lease liabilities not already included in AGL's net debt is counted as debt, which rating agencies usually do, AGL would pass its limit a year earlier, in FY28."
         ]
       },
       {
         "h": "Profitable, but borrowing to pay the dividend",
         "p": [
-          "AGL is profitable, but it is spending more cash than it brings in. It is building batteries and firming capacity to replace coal whilst still paying out 55-60% of its profits as dividends. AGL's operating cash flow is enough to cover the maintenance of its existing plants and part of the new build, but it is insufficient in covering the rest of the build as well as the dividend, leaving a gap of about A$740m a year. If AGL keeps its current plans, this gap would have to be borrowed, which leads to my base case net debt more than doubling, from A$2.86bn to A$6.74bn by FY31, with dividends accounting for almost 40% of that increase."
+          "AGL is profitable, but it is spending more cash than it brings in. It is building batteries and firming capacity to replace coal whilst still paying out 55-60% of its profits as dividends. AGL's operating cash flow is enough to cover the maintenance of its existing plants and part of the new build, but it is insufficient in covering the rest of the build as well as the dividend, leaving a gap of about A$740m in FY27, rising to about A$850m to A$910m a year from FY28. If AGL keeps its current plans, including the renewables platform, this gap would have to be borrowed, which leads to my base case net debt more than doubling, from A$2.86bn to A$7.11bn by FY31, with dividends accounting for about 36% of that increase."
         ]
       },
       {
         "h": "Can the new batteries pay back the borrowing?",
         "p": [
-          "This is only a problem if the new assets are slow to pay off, as if the batteries quickly lift EBITDA, AGL's debt capacity grows with them. In order for headroom to stay positive to FY31 without AGL changing its capex or dividend plans, the new assets would need to earn about 26% of their cost in EBITDA each year, on about A$3.2bn of growth capex.",
-          "However, current figures show this is unlikely. AGL's existing batteries have project returns (IRR) towards the top of a 7-11% range, which based on my assumptions translates to roughly a 13-17% EBITDA yield, well below the 26% required. In FY26 these batteries earned A$57m of EBITDA, which is about A$0.19m per megawatt. Based on this rate, AGL's two largest new batteries, Liddell and Tomago (1,000 MW together), would only add roughly A$200-300m of EBITDA a year, which is about a third of the A$842m required, and part of Liddell's earnings is already included in FY27 guidance. As such, the new assets so far are replacing falling coal earnings rather than adding growth, with underlying EBITDA only rising 2% in FY26 and the midpoint of FY27 guidance sitting below it."
+          "This is only a problem if the new assets are slow to pay off, as if the batteries quickly lift EBITDA, AGL's debt capacity grows with them. In order for headroom to stay positive to FY31 without AGL changing its capex or dividend plans, the new assets would need to earn about 13% of their cost in EBITDA each year, on about A$3.2bn of growth capex.",
+          "Current figures show this is possible but tight. AGL's existing batteries have project returns (IRR) towards the top of a 7-11% range, which based on my assumptions translates to roughly a 13-17% EBITDA yield, so on paper they could just about cover it. In FY26 these batteries earned A$57m of EBITDA, which is about A$0.19m per megawatt. Based on this rate, AGL's two largest new batteries, Liddell and Tomago (1,000 MW together), would only add roughly A$200-300m of EBITDA a year, which is about half to three quarters of the roughly A$400m required by FY31, and part of Liddell's earnings is already included in FY27 guidance. As such, the new assets so far are replacing falling coal earnings rather than adding growth, with underlying EBITDA only rising 2% in FY26 and the midpoint of FY27 guidance sitting below it."
         ]
       },
       {
         "h": "What decides the timing: cash conversion",
         "p": [
-          "How much FY28 headroom (A$111m in the base case) changes when one assumption moves, A$m:"
+          "How much FY28 headroom (A$525m in the base case) changes when one assumption moves, A$m:"
         ],
-        "table": {"num": true, 
+        "table": {
+          "num": true,
           "head": [
             "Change to one assumption",
             "Change in FY28 headroom"
@@ -703,11 +740,11 @@ const PROJECTS = [
           "rows": [
             [
               "Other cash outflows A$100m a year higher",
-              "(541)"
+              "(579)"
             ],
             [
               "FY27 EBITDA 5% lower",
-              "(409)"
+              "(441)"
             ],
             [
               "Growth capex 10% higher",
@@ -715,7 +752,7 @@ const PROJECTS = [
             ],
             [
               "Cost of debt 1 point higher",
-              "(125)"
+              "(149)"
             ],
             [
               "Dividend payout 5 points lower",
@@ -724,16 +761,16 @@ const PROJECTS = [
           ]
         },
         "after": [
-          "EBITDA still matters, as a 5% miss costs about A$409m of FY28 headroom, which is around three quarters of the damage from an extra A$100m a year of cash lost to working capital or collateral. A cash outflow costs more because it reduces FFO, which lowers the amount of debt AGL is allowed to carry, and it also adds to net debt directly. On the other hand, an EBITDA miss is partly cushioned by lower tax and a smaller dividend, whereas a cash outflow is not. However, the bigger difference is how much each one actually moves. AGL's EBITDA has only moved by single digit percentages year to year, whereas its cash conversion can move by hundreds of millions in a single year.",
-          "This line is also the least stable in AGL's accounts. The gap between operating cash flow and simple FFO swung by almost A$900m in a single year, from +A$179m in FY24 to -A$716m in FY25, mostly due to working capital and collateral posted on energy trades. This swing is about eight times FY28's headroom, highlighting how volatile AGL's cash conversion can be and the risk it poses to maintaining a Baa2 rating. AGL's own reported cash conversion rate of 97% does not show this, as it leaves out margin calls, rehabilitation and the timing of government bill relief payments. A$100m a year less cash leakage would push the breach out to FY30, whereas A$100m a year more would bring it forward to FY28.",
+          "EBITDA still matters, as a 5% miss costs about A$441m of FY28 headroom, which is around three quarters of the damage from an extra A$100m a year of cash lost to working capital or collateral. A cash outflow costs more because it reduces FFO, which lowers the amount of debt AGL is allowed to carry, and it also adds to net debt directly. On the other hand, an EBITDA miss is partly cushioned by lower tax and a smaller dividend, whereas a cash outflow is not. However, the bigger difference is how much each one actually moves. AGL's EBITDA has only moved by single digit percentages in the last two years (after rising 63% in FY24), whereas its cash conversion can move by hundreds of millions in a single year.",
+          "This line is also the least stable in AGL's accounts. The gap between operating cash flow and simple FFO swung by almost A$900m in a single year, from +A$179m in FY24 to -A$716m in FY25, mostly due to working capital and collateral posted on energy trades. This swing is almost twice FY28's headroom, highlighting how volatile AGL's cash conversion can be and the risk it poses to maintaining a Baa2 rating. AGL's own reported cash conversion rate of 97% does not show this, as it leaves out margin calls, rehabilitation and the timing of government bill relief payments. A$100m a year less cash leakage would push the breach out to FY30, whereas A$100m a year more would bring it forward to FY28.",
           "In addition, AGL's FY26 balance sheet looks stronger than its cash flow. Net debt only rose by A$43m to A$2.86bn because of a one-off A$750m sale of its Tilt Renewables stake. Without this sale, net debt would have risen by about A$0.8bn. Selling assets is a temporary benefit as it only helps once, and does not translate to sustainable growth in the long term unless good investments are made."
         ]
       },
       {
         "h": "What AGL can do",
         "list": [
-          "Cut or defer growth capex. Cutting growth capex by about A$380m a year, which is almost half, would keep headroom positive every year on its own.",
-          "Bring in partners to fund part of the build. This has the strongest potential, with management already searching for partners for more than 2 GW of wind projects. This lowers AGL's capex but also its share of future earnings, so if the return relative to the capex stays roughly the same, it will slow the decline in headroom but does not fix the EBITDA yield problem.",
+          "Cut or defer growth capex. Cutting growth capex by about A$350m a year, which is almost half, would keep headroom positive every year on its own.",
+          "Bring in partners to fund part of the build. AGL has now done this for its wind projects, with ART and Morrison-backed Chrysalis Renewables owning 80% of the platform. This keeps most of the A$5bn build off AGL's balance sheet, however it does not free up any headroom, as the wind farms were not part of the A$800m a year of growth capex in my model. To help headroom, partners would need to share the cost of the batteries as well. This lowers AGL's capex but also its share of future earnings, so if the return relative to the capex stays roughly the same, it will slow the decline in headroom but does not fix the EBITDA yield problem.",
           "Sell more assets, as with Tilt, however each sale only helps once.",
           "Cut the dividend. Shareholders would not welcome this and it cannot be a singular solution, as each 5 point reduction in the payout ratio only adds about A$60m of FY28 headroom, and even cancelling the dividend entirely only delays the breach to FY31.",
           "Raise equity, which dilutes existing shareholders."
@@ -745,9 +782,10 @@ const PROJECTS = [
       {
         "h": "What to watch",
         "list": [
-          "Cash conversion. AGL reported a 97% cash conversion rate in both FY25 and FY26, but that measure excludes margin calls, rehabilitation and bill relief timing, which are the same items that make its cash flow volatile. On my measure, operating cash flow was only 56% of simple FFO in FY25 and 64% in FY26, compared with 109% in FY24. A widening of that gap would matter more than an earnings miss.",
-          "AGL's reported FFO to net debt compared with the 32.7% reported for FY25.",
-          "Capital partner deals or further asset sales.",
+          "Cash conversion. AGL reported a 97% cash conversion rate in FY26 and 101% in FY25, but that measure excludes margin calls, rehabilitation and bill relief timing, which are the same items that make its cash flow volatile. On my measure, operating cash flow was only 56% of simple FFO in FY25 and 64% in FY26, compared with 109% in FY24. A widening of that gap would matter more than an earnings miss.",
+          "AGL's reported FFO to net debt, which was 38.0% in FY26 and 32.8% in FY25, compared with Moody's 22% tolerance.",
+          "Capital partner deals for the batteries or further asset sales.",
+          "How much AGL pays into the renewables platform and when, with approvals expected in the first half of 2027. The amount matters more than the timing, as FY28 headroom stays positive even if my full A$350m estimate is paid that year.",
           "Growth capex guidance for FY28 and beyond.",
           "New batteries such as Liddell and Tomago and their effect on EBITDA in the FY27 and FY28 results."
         ]
@@ -756,20 +794,21 @@ const PROJECTS = [
         "h": "How the model works",
         "p": [
           "The model forecasts both AGL's net debt and the maximum amount of net debt it can carry each year from FY27 to FY31, in order to see when AGL would run out of the headroom needed to keep its Baa2 rating. FY27 EBITDA starts at A$2,050m, the midpoint of AGL's guidance, and grows by 1.5% a year from FY28. D&A is kept at the same share of EBITDA as in FY26 (about 40%), and tax is charged at the 30% statutory rate.",
-          "Each year, the model works out how much cash AGL has left after running and investing in the business. FFO is EBITDA less interest, tax and other cash outflows, which is the four year average gap between AGL's actual operating cash flow and the simple FFO (about A$379m a year). As this gap includes both working capital and other cash items, FFO in the model is close to operating cash flow, which is consistent with AGL's reported FFO/net debt of 32.7% in FY25. Taking away sustaining and growth capex gives the free cash flow, and then taking away dividends (57.5% of NPAT) and about A$110m a year of lease payments gives the cash surplus or shortfall. As AGL is assumed to fund any shortfall with debt rather than issuing new shares, the shortfall is added to net debt. Interest is charged at 6.7%, AGL's FY24-FY26 average rate, on the average net debt for the year.",
-          "The model then works out the maximum net debt AGL can carry under four tests: net debt/EBITDA of 3.0x or less, interest cover of 4.0x or more, gearing of 45% or less and FFO/net debt of 25% or more. Debt capacity is the lowest of the four, as AGL has to pass all of them at once, and headroom is the debt capacity less the forecast net debt. A positive headroom means AGL still has room to borrow, whereas a negative headroom means one of the tests is broken. A separate line also shows the headroom if the A$872m of leases not already in AGL's net debt were counted as debt.",
-          "In addition, the model checks AGL's liquidity (cash plus undrawn facilities) against a A$1,000m minimum, and whether the debt maturing each year can be paid off with the liquidity left. A scenario switch lets the whole model run on a base, downside or upside case, whilst a sensitivity table and Goal Seek show how much each assumption moves the headroom."
+          "Each year, the model works out how much cash AGL has left after running and investing in the business. FFO is EBITDA less interest, tax and other cash outflows, which is the four year average gap between AGL's actual operating cash flow and the simple FFO (about A$379m a year). As this gap includes both working capital and other cash items, FFO in the model is close to operating cash flow, which is consistent with AGL's reported FFO/net debt of 38.0% in FY26. Taking away sustaining and growth capex gives the free cash flow, and then taking away dividends (57.5% of NPAT) and about A$110m a year of lease payments and AGL's payments into the renewables platform gives the cash surplus or shortfall. As AGL is assumed to fund any shortfall with debt rather than issuing new shares, the shortfall is added to net debt. Interest is charged at 6.7%, AGL's FY24-FY26 average rate, on the average net debt for the year.",
+          "The model then works out the maximum net debt AGL can carry under four tests: net debt/EBITDA of 3.0x or less, interest cover of 4.0x or more, gearing of 50% or less and FFO/net debt of 22% or more. Debt capacity is the lowest of the four, as AGL has to pass all of them at once, and headroom is the debt capacity less the forecast net debt. A positive headroom means AGL still has room to borrow, whereas a negative headroom means one of the tests is broken. A separate line also shows the headroom if the A$872m of leases not already in AGL's net debt were counted as debt.",
+          "In addition, the model checks AGL's liquidity (cash plus undrawn facilities) against a A$1,000m minimum, and whether the debt maturing each year can be paid off with the liquidity left. A scenario switch lets the whole model run on a base, downside or upside case, whilst a sensitivity table and Goal Seek show how much each assumption moves the headroom. In the base case liquidity falls below this minimum in FY27 (A$813m) and is about zero by FY28 before any new borrowing, so AGL has to keep raising debt even whilst it has headroom."
         ]
       },
       {
         "h": "Limitations",
         "list": [
-          "The four limits are my estimates for a Baa2 energy company, not thresholds Moody's has published for AGL. The 25% FFO/net debt limit is looser than the high-20s level Moody's set for RWE, a comparable company, so the breach could come earlier. The 3.0x leverage limit does not affect the result, as FFO/net debt is always the tighter test.",
-          "EBITDA grows at a flat 1.5% from FY28 and is not linked to growth capex; the 26% figure shows what the capex would need to earn.",
+          "The 22% FFO/net debt and 50% gearing limits are the tolerances shown in AGL's FY26 results, where 22% is Moody's tolerance for Baa2. The 3.0x leverage and 4.0x interest cover limits are my own estimates. Moody's also uses FFO/interest cover with a tolerance of 4.2x, which AGL would fall below in FY30 on my numbers. Moody's defines FFO slightly differently to me, so the exact year could move. The 3.0x leverage limit does not affect the result, as FFO/net debt is always the tighter test.",
+          "EBITDA grows at a flat 1.5% from FY28 and is not linked to growth capex; the 13% figure shows what the capex would need to earn. The 13% assumes each year's growth capex starts earning the year after it is spent, on top of the 1.5% growth.",
           "Liddell and Tomago earnings are scaled from AGL's existing batteries. Longer-duration batteries may earn more per megawatt, while falling price volatility may reduce it.",
           "The 7-11% IRR is converted to an EBITDA yield assuming a 15-year life, flat cash flows and a 30% tax rate.",
           "Interest is charged on average net debt at 6.7%, AGL's FY24-FY26 average rate.",
-          "The model does not include future asset sales, capital partners or an equity raise."
+          "The model does not include future asset sales, further capital partners or an equity raise.",
+          "The platform figures are my estimates. AGL has only disclosed its 20% stake and the A$5bn of project capex, so I assumed 65% project debt, paid evenly from FY28 to FY31 (about A$88m a year), on top of the A$800m a year of growth capex and with no earnings from it by FY31. At 60% or 70% project debt the result barely changes, and the breach stays in FY29 even if all of it is paid in FY28. AGL itself does not expect the platform to affect its credit rating."
         ]
       },
       {
@@ -784,6 +823,10 @@ const PROJECTS = [
             "https://announcements.asx.com.au/asxpdf/20260812/pdf/072nntbkqgk4kf.pdf"
           ],
           [
+            "AGL renewables platform announcement (24 Dec 2026)",
+            "https://www.agl.com.au/content/dam/digital/agl/documents/about-agl/news-centre/2026/261224-agl-establishes-strategic-investment-platform.pdf"
+          ],
+          [
             "AGL FY25 results announcement (13 Aug 2025)",
             "https://announcements.asx.com.au/asxpdf/20250813/pdf/06mtc793r7kd7d.pdf"
           ],
@@ -794,9 +837,89 @@ const PROJECTS = [
           [
             "Capital Brief: AGL FY25 result and battery returns",
             "https://www.capitalbrief.com/briefing/agl-energy-swings-to-full-year-loss-slashes-dividend-7453a519-2d60-401d-bb5c-9b8cace71a18/"
+          ],
+          [
+            "IFR Asia: debt levels for Australian wind farms (Jul 2026)",
+            "https://www.ifre.com/loans/2453689/wind-projects-lose-steam-down-under"
           ]
         ],
         "note": "FY25 EBITDA uses the restated A$2,055m shown in the FY26 results (A$2,010m as first reported). Forecasts and percentages are from my own AGL debt capacity model. For study purposes only, not investment advice."
+      }
+    ]
+  },
+  {
+    "id": "sector-primer",
+    "type": "Research",
+    "date": "Dec 2026",
+    "title": "The money goes to whoever already has the power",
+    "tickers": "NXT · IFT · GMG · ORG · AGL · WDS · STO · PDN · BOE · DYL",
+    "summary": "Who actually makes money from AI's demand for electricity, and is it already in the share prices?",
+    "figure": "34 TWh",
+    "figureLabel": "data centre demand by FY36, up from 5 TWh",
+    "verdict": "My view is that the money goes to whoever already has the power, as even a signed customer brings in nothing until the site is connected. Goodman and CDC, a private data centre operator 49.7% owned by Infratil, are the best positioned, but AGL and possibly Infratil are where the theme looks least priced in.",
+    "keyFigures": [
+      [
+        "34 TWh",
+        "Data centre demand by FY36, up from 5 TWh in FY26"
+      ],
+      [
+        "740 MW",
+        "NEXTDC's contracted capacity, with only 175 MW billing"
+      ],
+      [
+        "3.6 GW",
+        "Goodman's secured power, worldwide"
+      ],
+      [
+        "11x vs 16x",
+        "Forward earnings: AGL vs Origin"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "The question",
+        "p": [
+          "Data centres on Australia's main eastern grid are expected to use about 34 TWh of electricity by FY36, up from 5 TWh in FY26, which would be about 13% of grid demand. I looked at ten ASX companies across data centres, electricity, gas and uranium to work out who actually makes money from this, and whether it is already in the share prices."
+        ]
+      },
+      {
+        "h": "Power is the bottleneck, not demand",
+        "p": [
+          "NEXTDC is the clearest example. It has 740 MW of contracted capacity but was only billing for 175 MW at the end of FY26, so it has the customers but not yet all the buildings and power to serve them. When grid works for its Melbourne M3 campus were suspended, it cut FY27 EBITDA guidance from A$385-410m to A$245-265m and its shares fell more than 40%. Guidance is now A$260-275m, but the extra power is not expected until FY28.",
+          "Goodman is the opposite. Globally, it has 3.6 GW of secured power but only about 0.5 GW under construction, so it can be built when customers are ready. It expects to earn 8.3% on what its projects cost, compared to a 5.0% yield on its existing portfolio, although that portfolio is mostly warehouses. The risk is that 69% of its work in progress has no signed tenant, and at about 23x FY26 operating earnings years of growth are priced in."
+        ]
+      },
+      {
+        "h": "What the NEXTDC share raid shows",
+        "p": [
+          "Goodman and Digital Realty have built a stake of up to 19.9% in NEXTDC, paying A$12.25 a share in December, almost double the price in early November. They say they do not currently intend to bid, whilst NEXTDC's board wants a full offer and is talking to other parties. To me, this shows how scarce sites with customers and a path to power are, as two companies that already build data centres chose to buy them rather than wait to build their own.",
+          "However, at A$13.31 NEXTDC trades at an EV/EBITDA of roughly 47x its FY27 guidance, or about 31x if the delayed M3 contracts (A$140m) are added back. It expects more than A$1bn of EBITDA from its existing contracts, but has to spend billions to get there and is also facing a class action over its M3 disclosure."
+        ]
+      },
+      {
+        "h": "Where it may not be priced in",
+        "p": [
+          "Infratil trades about 20% below its net asset value, which is already after management fees. CDC is about half of its portfolio, so if everything else is valued correctly, the market is valuing CDC about 32% below Infratil's estimate. Part of this may be fair, as about half of CDC's 1.1 GW of contracted capacity is one US customer with a minimum term of 10 years, and its 28.7-year average lease includes extension options.",
+          "Origin and AGL are the less obvious ways in, as data centres need steady power all day and both own the generation and backup to supply it. Origin has already named data centres as a driver of higher sales volumes in two quarterly reports this year. In addition, the federal energy minister has proposed a rule that would make large data centres show their demand is backed by firm power, which both companies sell, although it is only at the consultation stage. AGL trades at about 11x forward earnings, compared to about 16x for Origin, so AGL looks cheaper, although Origin also owns an LNG business and a stake in Octopus Energy.",
+          "Both also have coal sites with strong grid connections. Origin is studying a data centre at Eraring, whilst in December NSW gave state significant status to AGL's A$240m plan to prepare land at Liddell for new industries, although it still needs approval and has no signed tenant. AGL says its sites could support over 7 GW of data centre capacity in the longer term. My debt capacity model shows AGL running out of borrowing room around FY29 even with partners owning 80% of its new A$5bn wind platform, so I expect it to act as the landlord and power supplier whilst a partner builds, although AGL has not confirmed this.",
+          "AGL's near-term earnings are the catch, as the midpoint of its FY27 guidance (A$570m) is about 10% below its FY26 underlying profit of A$631m. In addition, its supply contract with the Tomago smelter, Australia's largest electricity user, ends in December 2028. This is a risk, as the smelter uses roughly a quarter of the electricity AGL sells and is moving to a separate government-backed deal. AGL can still sell that power into the wholesale market or to data centres, but the price it gets is uncertain."
+        ]
+      },
+      {
+        "h": "Gas and uranium are weaker links",
+        "p": [
+          "Woodside and Santos earn most of their money from oil and LNG, so they follow global energy prices and not AI, and batteries are taking over some of the backup work gas was expected to do. From January 2028, LNG exporters must also keep up to 20% of their exports for Australia, which could lower what Santos and Origin earn on that gas. Uranium has no direct link either, as Australia has no nuclear power, but it does benefit from the same rise in AI spending overseas. The long-term uranium price is at a record US$99/lb, yet Paladin is down about 26% this year and Deep Yellow about 55%, with only Boss up by about 9%, as it recovers from a sharp fall in 2025 and sells most of its uranium at current prices. For the others, old contracts, ramp-up problems and capital raisings delay the benefit."
+        ]
+      },
+      {
+        "h": "What would change my view",
+        "list": [
+          "Big Tech cuts its spending. Microsoft, Alphabet, Amazon and Meta plan to spend about US$725bn in 2026, and a cut would hit every data centre company here.",
+          "M3 gets its power on time. Works are due to restart in February 2027, and a smooth restart would mean I am overstating the risk of relying on someone else's grid connection.",
+          "AGL or Origin signs a data centre customer or partner for one of its sites, which would turn an idea into earnings.",
+          "AGL sells its Tomago power at a much lower price after 2028, which would hurt its earnings before any data centre deal arrives."
+        ],
+        "note": "Prices at 24 December 2026, except the uranium miners (mid to late December). Sources: AEMO, AEMC, company reports, Yahoo Finance, Hunter New Energy, Newcastle Herald, Japan Times, TradeTech, Financial Times and my AGL debt capacity model. I do not own shares in any of the ten companies. For study purposes only. This is not investment advice."
       }
     ]
   }
@@ -817,7 +940,8 @@ const CARD = {
   "whitehaven":          ["Whitehaven Coal", "Team DCF at ASAM", "A buy with a A$9.10 target. I built the balance sheet."],
   "paladin":             ["Paladin Energy", "Stock pitch", "The restart worked, but the shares have fallen 41% since August."],
   "origin-data-centres": ["Origin Energy", "Research note", "Why data centres barely show up in Origin's results, and why that could change."],
-  "agl-debt-capacity":   ["AGL Energy", "Debt capacity model", "About two more years of borrowing before its Baa2 rating is at risk."]
+  "agl-debt-capacity":   ["AGL Energy", "Debt capacity model", "Two to three more years of borrowing before its Baa2 rating is at risk."],
+  "sector-primer":       ["Power for AI data centres", "Sector primer", "The money goes to whoever already has the power."]
 };
 function drawCards(){
   const [f, ...rest] = PROJECTS;
