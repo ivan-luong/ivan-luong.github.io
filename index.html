@@ -337,7 +337,7 @@ footer nav a{text-decoration:none}footer nav a:hover{text-decoration:underline}
 
 const LADDER = [ // status: done | wip | todo; third item = project id once its write-up is published
   ['Sector primer','done','sector-primer'],['Trading comps','done'],['NEXTDC 3-statement + DCF','done'],
-  ['AGL debt capacity','done','agl-debt-capacity'],['Uranium NAV','todo'],['Origin SOTP','todo'],
+  ['AGL debt capacity','done','agl-debt-capacity'],['Uranium NAV','done','paladin-nav'],['Origin SOTP','todo'],
   ['Rate sensitivity','todo'],['Merger model','todo'],['LBO','todo'],['Research notes','todo']
 ];
 
@@ -348,7 +348,7 @@ const PROJECTS = [
     summary:'Everyone\'s talking about AI. I wanted to know which ASX companies actually make money from the power it needs.',
     figure:'10', figureLabel:'companies covered',
     verdict:'Still a work in progress. As I finish each model I\'ll add the write-up here, so there\'ll be more soon.',
-    keyFigures:[['10','ASX companies'],['10','models in the ladder'],['4','published so far']],
+    keyFigures:[['10','ASX companies'],['10','models in the ladder'],['3','write-ups published so far']],
     sections:[
       {h:'The question', p:['AI data centres run all day, every day, and use a huge amount of electricity. Someone has to supply it, so I\'m trying to work out who actually benefits. Is it the data centre owners, the power companies selling to them, gas producers, or uranium miners? And has the market already priced it in?']},
       {h:'Coverage', table:{head:['Group','Companies'],rows:[['Data centres','NEXTDC (NXT), Infratil (IFT), Goodman (GMG)'],['Generators and retailers','Origin (ORG), AGL (AGL)'],['Gas','Woodside (WDS), Santos (STO)'],['Uranium','Paladin (PDN), Boss (BOE), Deep Yellow (DYL)']]}},
@@ -949,6 +949,236 @@ const PROJECTS = [
         "note": "Prices at 24 December 2026, except the uranium miners (mid to late December). Sources: AEMO, AEMC, company reports, Yahoo Finance, Hunter New Energy, Newcastle Herald, Japan Times, TradeTech, Financial Times and my AGL debt capacity model. I do not own shares in any of the ten companies. For study purposes only. This is not investment advice."
       }
     ]
+  },
+  {
+    "id": "paladin-nav",
+    "series": "ai-power",
+    "type": "Valuation",
+    "date": "Dec 2026",
+    "title": "Paladin Energy net asset value",
+    "tickers": "ASX: PDN",
+    "summary": "What are Paladin's uranium mines worth? A$4.61 a share on my numbers, so the share price already assumes higher uranium prices.",
+    "figure": "A$4.61",
+    "figureLabel": "NAV per share, vs a A$7.25 share price",
+    "verdict": "I value Paladin at A$4.61 a share, compared to a share price of A$7.25. As such, investors are paying about A$1.57 for every A$1.00 of value in my model. This is based on uranium staying at US$90/lb, which is about where the spot price was at the end of November. For the current share price to be fair, uranium would need to stay at about US$115/lb, which is above even the record long-term contract price of US$98.50/lb.",
+    "keyFigures": [
+      [
+        "A$4.61",
+        "My NAV per share"
+      ],
+      [
+        "A$7.25",
+        "Share price (24 Dec 2026)"
+      ],
+      [
+        "1.57x",
+        "Price to NAV"
+      ],
+      [
+        "US$115/lb",
+        "Uranium price that makes the share price fair"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "The short version",
+        "p": [
+          "The more useful finding is where the value comes from. Almost 40% of it is a mine in Canada that has not been built yet, and the mine that is running, Langer Heinrich in Namibia, cost US$61.6/lb to run in the September 2026 quarter, up from an average of US$43.3/lb in FY26. As such, today's share price relies more on higher uranium prices and a new mine being built than on what Paladin currently earns."
+        ]
+      },
+      {
+        "h": "The numbers",
+        "chart": {
+          "type": "build",
+          "title": "What makes up the A$4.61 (A$ per share)",
+          "bars": [
+            [
+              "Langer Heinrich",
+              1.86
+            ],
+            [
+              "Patterson Lake South",
+              1.81
+            ],
+            [
+              "Exploration",
+              0.32
+            ],
+            [
+              "Net cash",
+              1.56
+            ],
+            [
+              "Head office costs",
+              -0.96
+            ],
+            [
+              "My NAV",
+              4.61,
+              "total"
+            ],
+            [
+              "Share price",
+              7.25,
+              "price"
+            ]
+          ],
+          "source": "Source: my Paladin NAV model at US$90/lb uranium. Share price at 24 December 2026."
+        },
+        "p": [
+          "My base case at US$90/lb uranium (figures are rounded, so they may not add exactly):"
+        ],
+        "table": {
+          "num": true,
+          "head": [
+            "",
+            "US$m",
+            "A$ per share"
+          ],
+          "rows": [
+            [
+              "Langer Heinrich (75% share)",
+              "630",
+              "1.86"
+            ],
+            [
+              "Patterson Lake South (after 25% risk discount)",
+              "613",
+              "1.81"
+            ],
+            [
+              "Exploration (Michelin)",
+              "110",
+              "0.32"
+            ],
+            [
+              "Net cash",
+              "529",
+              "1.56"
+            ],
+            [
+              "Head office costs",
+              "(324)",
+              "(0.96)"
+            ],
+            [
+              "Net asset value",
+              "1,558",
+              "4.61"
+            ],
+            [
+              "Share price",
+              "",
+              "7.25"
+            ]
+          ]
+        },
+        "after": [
+          "Langer Heinrich and Patterson Lake South are valued separately using their future cash flows, as one is already producing and the other is still a project. Net cash is the June 2026 balance plus the A$525m Paladin raised in November 2026, of which about A$367m is set aside for Patterson Lake South over the next two years."
+        ]
+      },
+      {
+        "h": "Langer Heinrich: Making money, but costs are the risk",
+        "p": [
+          "Paladin owns 75% of Langer Heinrich, which sold 4.35Mlb of uranium in FY26 at an average of US$70/lb. This is below the market price, partly because 46% of its contracted volume to 2030 is at fixed or inflation-linked prices. I expect it to receive about 88% of the market price until FY30, rising to 98% from FY32 as these contracts end.",
+          "The bigger concern is cost. It cost US$61.6 to produce each pound in the September 2026 quarter, up from US$51.6 the quarter before and well above the FY27 guidance of US$44-48. Part of this was a planned maintenance shutdown, and Paladin has kept its guidance. However, to reach the middle of it, costs would need to average about US$42/lb for the rest of the year whilst production rises by about 45% from the September quarter. In addition, this figure leaves out about US$50m a year spent on removing waste rock and stockpiling low grade ore. Even if costs fall to US$44/lb in FY28 as I forecast, adding this, maintenance capex, freight and royalties brings the full cost to about US$57/lb."
+        ]
+      },
+      {
+        "h": "Patterson Lake South: Cheap to run, but not built yet",
+        "p": [
+          "Patterson Lake South is the better mine on paper. Its ore is much richer, so Paladin expects to produce about 9.1Mlb a year at only US$11.7/lb. The catch is that it costs US$1.23bn to build, first production is not expected until 2031 and it still needs its construction licence. I use a higher discount rate (10% compared to 8%) and only count 75% of its value, as there is a real chance it is delayed or not built. The 75% is my own judgement and not a company figure.",
+          "However, this does not change the conclusion. Even if I count 100% of its value, NAV only rises to A$5.21, and using Paladin's own 8% discount rate as well only takes it to A$5.99. Paladin's net cash of about US$530m also covers less than half of the build cost, which its CEO expects to rise. It is already in talks with lenders, and at least one broker expects it to need more equity as well. Langer Heinrich's cash will likely only cover a small part."
+        ]
+      },
+      {
+        "h": "What decides the value: The uranium price",
+        "chart": {
+          "type": "cross",
+          "title": "What a Paladin share is worth at each uranium price",
+          "x": [
+            70,
+            80,
+            90,
+            100,
+            110,
+            120,
+            130
+          ],
+          "nav": [
+            2.43,
+            3.54,
+            4.61,
+            5.65,
+            6.69,
+            7.72,
+            8.75
+          ],
+          "price": 7.25,
+          "base": 2,
+          "xTitle": "Long-term uranium price (US$/lb)",
+          "source": "Source: my Paladin NAV model. Share price at 24 December 2026."
+        },
+        "p": [
+          "How much NAV (A$4.61 a share) changes when one assumption moves:"
+        ],
+        "table": {
+          "num": true,
+          "head": [
+            "Change to one assumption",
+            "Change in NAV (A$ per share)"
+          ],
+          "rows": [
+            [
+              "Uranium price US$10/lb higher",
+              "+1.04"
+            ],
+            [
+              "Uranium price US$10/lb lower",
+              "(1.06)"
+            ],
+            [
+              "Patterson Lake South counted at 100% instead of 75%",
+              "+0.60"
+            ],
+            [
+              "Patterson Lake South build cost 20% higher",
+              "(0.33)"
+            ],
+            [
+              "Langer Heinrich costs US$5/lb higher every year",
+              "(0.32)"
+            ]
+          ]
+        },
+        "after": [
+          "The uranium price matters the most by far. At US$70/lb NAV falls to A$2.43, whilst at US$110/lb it rises to A$6.69. This is because most of the costs stay the same, so even after royalties and tax almost 60% of any extra revenue becomes cash flow. As such, an 11% higher uranium price lifts NAV by about 23%. It also means that a high share price relative to NAV does not prove Paladin is overpriced. It most likely means the market expects more than US$90/lb, or is paying for things I left out, such as new discoveries or a longer mine life."
+        ]
+      },
+      {
+        "h": "What would change my view",
+        "list": [
+          "Costs at Langer Heinrich. They need to average about US$42/lb for the rest of FY27 to meet my forecast. Staying US$5/lb above it every year takes A$0.32 off NAV.",
+          "The construction licence for Patterson Lake South, with hearings targeted by the end of 2027. Approval would let me count more of its value.",
+          "How Paladin funds the build. New shares only lower NAV per share if they are sold below it, and the November raise was at A$7.80, well above my NAV.",
+          "New contracts signed closer to the long-term price, which would lift what Langer Heinrich receives before 2030.",
+          "Namibia's review of its export levies, which could raise the rate on uranium. Each extra 1% of revenue takes about A$0.05 off NAV."
+        ]
+      },
+      {
+        "h": "Method and limitations",
+        "p": [
+          "I forecast each mine's yearly cash flow until its ore runs out (FY40 for Langer Heinrich, FY41 for Patterson Lake South), discounted these to December 2026, then added Paladin's other assets and net cash and took off head office costs. Prices, costs and discount rates all exclude inflation. As a check, my value for Patterson Lake South is about 91% of Paladin's own at its 8% rate."
+        ],
+        "list": [
+          "The uranium price is held flat at US$90/lb, whereas in reality it moves a lot.",
+          "Langer Heinrich's costs after FY27 and Patterson Lake South's timing are estimates.",
+          "Exploration assets only include the Michelin project in Canada, at US$0.86 per pound in the ground (the median for listed explorers, from Yellowcake Analytics). The Queensland and WA deposits are at zero, as new uranium mines are not allowed there.",
+          "The model leaves out future capital raisings. It also leaves out Namibian withholding tax on dividends, which could lower NAV by up to A$0.19."
+        ],
+        "note": "Sources: Paladin FY26 results and annual report, September 2026 quarterly report, equity raising announcement and investor call (12 November 2026), FNArena broker summary (17 November 2026), FY27 guidance (22 July 2026) and Patterson Lake South update (28 August 2025), Langer Heinrich technical report (March 2024), Cameco uranium prices (30 November 2026), Reserve Bank of Australia, and my Paladin NAV model. Share price at 24 December 2026. For study purposes only. This is not investment advice."
+      }
+    ]
   }
 ];
 
@@ -968,6 +1198,7 @@ const CARD = {
   "paladin":             ["Paladin Energy", "Stock pitch", "The restart worked, but the shares have fallen 41% since August."],
   "origin-data-centres": ["Origin Energy", "Research note", "Why data centres barely show up in Origin's results, and why that could change."],
   "agl-debt-capacity":   ["AGL Energy", "Debt capacity model", "Two to three more years of borrowing before its Baa2 rating is at risk."],
+  "paladin-nav":         ["Paladin Energy", "Net asset value model", "At US$90 uranium I get A$4.61 a share. The market is paying A$7.25."],
   "sector-primer":       ["Power for AI data centres", "Sector primer", "Who actually makes money from AI's power demand, and is it already priced in?"]
 };
 function drawCards(){
@@ -1053,7 +1284,7 @@ function lineChart(c){
     const k=a.values.findIndex((v,i)=>i>0 && v>b.values[i] && a.values[i-1]<=b.values[i-1]);
     if(k>0){ const d0=b.values[k-1]-a.values[k-1], d1=a.values[k]-b.values[k], t=d0/(d0+d1), xc=x(k-1)+t*(x(k)-x(k-1));
       const area=`M${xc},${y(a.values[k-1]+t*(a.values[k]-a.values[k-1]))} `+a.values.slice(k).map((v,j)=>`L${x(k+j)},${y(v)}`).join(' ')+' '+b.values.slice(k).reverse().map((v,j)=>`L${x(n-1-j)},${y(v)}`).join(' ')+' Z';
-      g+=`<path d="${area}" fill="var(--grid)"/><line x1="${x(k)}" x2="${x(k)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="2 4"/><text class="lbl" x="${x(k)+8}" y="${T+12}">${esc(c.mark)}</text>`; }
+      g+=`<path d="${area}" fill="var(--grid)"/><line x1="${x(k)}" x2="${x(k)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="2 4"/><text class="lbl" x="${x(k)+8}" y="${T+30}">${esc(c.mark)}</text>`; }
   }
   c.series.forEach((se,si)=>{
     const d=se.values.map((v,i)=>`${i?'L':'M'}${x(i)},${y(v)}`).join(' ');
@@ -1064,9 +1295,41 @@ function lineChart(c){
   });
   return `<figure class="chart">${c.title?`<p class="ct">${esc(c.title)}</p>`:''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title||'Chart')}">${g}</svg>${c.source?`<figcaption class="src">${esc(c.source)}</figcaption>`:''}</figure>`;
 }
+const narrow = () => innerWidth < 600;
+const figure = (c,W,H,g,alt) => `<figure class="chart"><p class="ct">${esc(c.title)}</p><svg style="font-size:12.5px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${g}</svg><figcaption class="src">${esc(c.source)}</figcaption></figure>`;
+const aud = v => (v<0?'−':'')+'A$'+Math.abs(v).toFixed(2);
+function crossChart(c){ // value per share against a flat share price; no gridlines, so labels sit in clear space
+  const sm=narrow(), W=sm?360:720, H=sm?290:320, L=34, R=66, T=14, B=50, n=c.x.length, max=10;
+  const x=i=>L+i*(W-L-R)/(n-1), y=v=>T+(max-v)/max*(H-T-B);
+  let g=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mute)"/>`;
+  for(let v=0; v<=max; v+=2) g+=`<text x="${L-10}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  c.x.forEach((t,i)=> g+=`<text x="${x(i)}" y="${H-B+24}" text-anchor="middle">${t}</text>`);
+  g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">${esc(c.xTitle)}</text>`;
+  const k=c.nav.findIndex(v=>v>c.price), xc=x(k-1)+(c.price-c.nav[k-1])/(c.nav[k]-c.nav[k-1])*(x(k)-x(k-1));
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(c.price)}" y2="${y(c.price)}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/><text x="${L+4}" y="${y(c.price)-10}">Share price ${aud(c.price)}</text>`;
+  g+=`<line x1="${xc}" x2="${xc}" y1="${y(c.price)}" y2="${y(0)}" stroke="var(--mute)" stroke-dasharray="2 4"/><text class="lbl" x="${xc+9}" y="${y(1.9)}">Fair at about</text><text class="lbl" x="${xc+9}" y="${y(1.9)+17}">US$115/lb</text>`;
+  g+=`<path d="${c.nav.map((v,i)=>`${i?'L':'M'}${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.75"/>`;
+  c.nav.forEach((v,i)=> g+= i===c.base ? `<circle cx="${x(i)}" cy="${y(v)}" r="5.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text class="lbl" x="${x(i)+12}" y="${y(v)+20}">Base case${sm?'':' '+aud(v)}</text>${sm?`<text class="lbl" x="${x(i)+12}" y="${y(v)+37}">${aud(v)}</text>`:''}` : `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--ink)"/>`);
+  const e=c.nav[n-1]; g+=`<text class="lbl" x="${x(n-1)+10}" y="${y(e)-4}">My NAV</text><text class="lbl" x="${x(n-1)+10}" y="${y(e)+13}">${aud(e)}</text>`;
+  return figure(c,W,H,g,`${c.title}: ${c.x.map((t,i)=>`US$${t}/lb gives ${aud(c.nav[i])}`).join(', ')}. The share price is ${aud(c.price)}.`);
+}
+function buildChart(c){ // each part of the value starts where the last one ended
+  const sm=narrow(), W=sm?360:720, L=sm?128:170, R=62, rh=sm?32:34, bh=18, H=c.bars.length*rh+6;
+  const max=Math.max(...c.bars.map(b=>b[1])), x=v=>L+v/max*(W-L-R); let g='', run=0;
+  c.bars.forEach(([t,v,k],i)=>{
+    const a=k?0:run, b=k?v:run+v, x0=x(Math.min(a,b)), x1=x(Math.max(a,b)), y=i*rh+(rh-bh)/2; if(!k) run=b;
+    g+=`<text class="${k?'lbl':''}" x="0" y="${y+13}">${esc(t)}</text>`;
+    g+=k==='price' ? `<rect x="${x0+.75}" y="${y+.75}" width="${x1-x0-1.5}" height="${bh-1.5}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`
+      : `<rect x="${x0}" y="${y}" width="${x1-x0}" height="${bh}" fill="${k?'var(--ink)':'var(--mute)'}" ${v<0?'opacity=".4"':''}/>`;
+    if(!k) g+=`<line x1="${x(b)}" x2="${x(b)}" y1="${y+bh}" y2="${y+rh}" stroke="var(--mute)"/>`;
+    g+=`<text class="lbl" x="${x1+8}" y="${y+13}">${aud(v)}</text>`;
+  });
+  return figure(c,W,H,g,`${c.title}: ${c.bars.map(b=>`${b[0]} ${aud(b[1])}`).join(', ')}.`);
+}
+const CHARTS = {cross:crossChart, build:buildChart};
 function section(s){
   let h = `<section id="s-${slug(s.h)}"><h2>${esc(s.h)}</h2>`;
-  if (s.chart) h += lineChart(s.chart);
+  if (s.chart) h += (CHARTS[s.chart.type] || lineChart)(s.chart);
   (s.p||[]).forEach(t => h += `<p>${esc(t)}</p>`);
   if (s.table) h += `<div class="scroll"><table class="${s.table.num?'numt':'stack'}"><thead><tr>${s.table.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${
     s.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c?esc(c):'<span class="mute">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
