@@ -338,7 +338,7 @@ footer nav a{text-decoration:none}footer nav a:hover{text-decoration:underline}
 const LADDER = [ // status: done | wip | todo; third item = project id once its write-up is published
   ['Sector primer','done','sector-primer'],['Trading comps','done'],['NEXTDC 3-statement + DCF','done'],
   ['AGL debt capacity','done','agl-debt-capacity'],['Uranium NAV','done','paladin-nav'],['Origin SOTP','todo'],
-  ['Rate sensitivity','todo'],['Merger model','todo'],['LBO','todo'],['Research notes','todo']
+  ['Rate sensitivity','done','rate-sensitivity'],['Merger model','todo'],['LBO','todo'],['Research notes','todo']
 ];
 
 const PROJECTS = [
@@ -348,7 +348,7 @@ const PROJECTS = [
     summary:'Everyone\'s talking about AI. I wanted to know which ASX companies actually make money from the power it needs.',
     figure:'10', figureLabel:'companies covered',
     verdict:'Still a work in progress. As I finish each model I\'ll add the write-up here, so there\'ll be more soon.',
-    keyFigures:[['10','ASX companies'],['10','models in the ladder'],['3','write-ups published so far']],
+    keyFigures:[['10','ASX companies'],['10','models in the ladder'],['4','write-ups published so far']],
     sections:[
       {h:'The question', p:['AI data centres run all day, every day, and use a huge amount of electricity. Someone has to supply it, so I\'m trying to work out who actually benefits. Is it the data centre owners, the power companies selling to them, gas producers, or uranium miners? And has the market already priced it in?']},
       {h:'Coverage', table:{head:['Group','Companies'],rows:[['Data centres','NEXTDC (NXT), Infratil (IFT), Goodman (GMG)'],['Generators and retailers','Origin (ORG), AGL (AGL)'],['Gas','Woodside (WDS), Santos (STO)'],['Uranium','Paladin (PDN), Boss (BOE), Deep Yellow (DYL)']]}},
@@ -1179,6 +1179,184 @@ const PROJECTS = [
         "note": "Sources: Paladin FY26 results and annual report, September 2026 quarterly report, equity raising announcement and investor call (12 November 2026), FNArena broker summary (17 November 2026), FY27 guidance (22 July 2026) and Patterson Lake South update (28 August 2025), Langer Heinrich technical report (March 2024), Cameco uranium prices (30 November 2026), Reserve Bank of Australia, and my Paladin NAV model. Share price at 24 December 2026. For study purposes only. This is not investment advice."
       }
     ]
+  },
+  {
+    "id": "rate-sensitivity",
+    "series": "ai-power",
+    "type": "Valuation",
+    "date": "Dec 2026",
+    "title": "Rising bond yields: NEXTDC, AGL and Goodman",
+    "tickers": "ASX: NXT · AGL · GMG",
+    "summary": "What happens to NEXTDC, AGL and Goodman if bond yields rise by 1 point? A simple model says AGL is hurt the most. I think it is NEXTDC.",
+    "figure": "33-39%",
+    "figureLabel": "fall in NEXTDC's equity value if yields rise 1 point",
+    "verdict": "If Australia's 10-year government bond yield rose by 1 percentage point, from 4.81% to 5.81%, a simple valuation model says AGL's shares would be hurt the most, falling by about 19%, compared to 16% for NEXTDC and 13% for Goodman. I think this is wrong for NEXTDC, as the simple model assumes steady cash flow from next year, whereas NEXTDC is still spending far more than it earns. Using the yearly cash flows from my NEXTDC DCF instead, its fall is 33-39%, close to twice AGL's.",
+    "keyFigures": [
+      [
+        "33-39%",
+        "NEXTDC, using my DCF's cash flows"
+      ],
+      [
+        "16%",
+        "NEXTDC, simple model"
+      ],
+      [
+        "19%",
+        "AGL, simple model"
+      ],
+      [
+        "13%",
+        "Goodman, simple model"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "The short version",
+        "p": [
+          "The more useful finding is why. Two things decide how much shareholders lose: how far away the cash is and how much debt sits on top. NEXTDC is exposed through the first and AGL through the second. Goodman looks the safest, although some of its debt sits in its partnerships, which the headline numbers leave out."
+        ]
+      },
+      {
+        "h": "The numbers",
+        "p": [
+          "A 1 percentage point rise in the bond yield (simple model unless stated):"
+        ],
+        "table": {
+          "num": true,
+          "head": [
+            "",
+            "NEXTDC",
+            "AGL",
+            "Goodman"
+          ],
+          "rows": [
+            [
+              "Change in EV",
+              "(13.0%)",
+              "(13.2%)",
+              "(12.1%)"
+            ],
+            [
+              "Change in equity value, growth unchanged",
+              "(16.2%)",
+              "(19.2%)",
+              "(12.5%)"
+            ],
+            [
+              "Change in equity value, growth also rises",
+              "(12.3%)",
+              "(9.3%)",
+              "(6.6%)"
+            ],
+            [
+              "Change in equity value, using DCF timing",
+              "(33-39%)",
+              "",
+              ""
+            ]
+          ]
+        },
+        "after": [
+          "A higher bond yield raises the return that both shareholders and lenders want, so the discount rate (WACC) rises and future cash is worth less today. WACC rises by slightly less than 1 point, as interest is tax deductible (AGL's goes from 8.0% to 8.9%)."
+        ]
+      },
+      {
+        "h": "AGL: Debt is the risk",
+        "chart": {
+          "type": "split",
+          "title": "Fall in equity value, split by cause (yields up 1 point)",
+          "bars": [
+            [
+              "NEXTDC",
+              13.0,
+              3.2
+            ],
+            [
+              "AGL",
+              13.2,
+              6.0
+            ],
+            [
+              "Goodman",
+              12.1,
+              0.4
+            ]
+          ],
+          "source": "Source: my rate sensitivity model (simple version, growth unchanged). Share prices at 24 December 2026."
+        },
+        "p": [
+          "In the simple model, how far enterprise value (EV) falls depends on the gap between WACC and long-term growth, as a smaller gap means more of the value comes from cash far in the future. AGL has the smallest gap at 6.0%, compared to 6.3% for NEXTDC and 7.2% for Goodman, because its low growth is matched by the lowest WACC. These gaps are close, which is why the falls in EV are close as well.",
+          "Debt is where they split. When EV falls the debt does not shrink with it, so shareholders take the whole loss. Net debt is 31% of AGL's EV, compared to 20% for NEXTDC and only 3% for Goodman. As such, every 1% fall in EV becomes a 1.45% fall for AGL's shareholders, 1.25% for NEXTDC's and 1.03% for Goodman's. Goodman's 3% only counts the debt on its own balance sheet though. Its gearing is 6.5% on that basis but 19.5% once its share of partnership debt is included, so its real sensitivity is likely higher."
+        ]
+      },
+      {
+        "h": "Why yields rise matters as well",
+        "p": [
+          "Yields often rise because inflation is higher, which also lets companies charge more. I assumed half of the rise flows into long-term growth for AGL and Goodman, as electricity prices and rents partly follow inflation, but only a quarter for NEXTDC. These shares are my own judgement, based on how quickly each company can reset its prices. Goodman's leases average under 5 years, whereas NEXTDC's new contracts run for 10-15. AGL's is the least certain, as electricity prices do not always follow inflation. AGL's fall then more than halves to about 9% and Goodman's drops to 7%, whereas NEXTDC still falls by 29-33% on its DCF cash flows. Even if all three passed on the same share, NEXTDC would still fall the most."
+        ]
+      },
+      {
+        "h": "NEXTDC: The simple model gets the timing wrong",
+        "p": [
+          "To check whether the simple model is believable, I worked backwards from each share price to find the free cash flow the company would need next year. For AGL this is A$547m, or 0.27x the midpoint of its FY27 EBITDA guidance, which is reasonable. For NEXTDC it is A$795m, about 3.0x its guidance midpoint of A$267.5m. Goodman sits at 1.6x its FY26 operating EBIT.",
+          "Free cash flow is what is left after tax and capex, so it should be well below 1.0x. My NEXTDC DCF has its free cash flow negative every year to FY36, so today's share price relies entirely on the cash that comes after that. I worked out how much that later cash must be worth to support the share price, then valued it again at the higher WACC. For the same 1 point rise in the bond yield, NEXTDC's equity value falls by 33% if its free cash flow grows at 2.5% a year after FY36, or 39% if it grows at 5%."
+        ]
+      },
+      {
+        "h": "What decides the answer",
+        "p": [
+          "How the simple model's result changes when one assumption moves (growth unchanged):"
+        ],
+        "table": {
+          "num": true,
+          "head": [
+            "Change to one assumption",
+            "Base case",
+            "New result"
+          ],
+          "rows": [
+            [
+              "NEXTDC beta of 1.11 (Yahoo Finance) instead of 1.48",
+              "(16.2%)",
+              "(19.4%)"
+            ],
+            [
+              "AGL beta of 0.18 (Yahoo Finance) instead of 0.65",
+              "(19.2%)",
+              "(23.7%)"
+            ],
+            [
+              "AGL's other A$872m of leases counted as debt",
+              "(19.2%)",
+              "(21.5%)"
+            ]
+          ]
+        },
+        "after": [
+          "Beta, which measures how much a share moves with the market, matters the most in this table. A lower beta lowers WACC, which shrinks the gap and makes the fall bigger. Using Yahoo Finance's beta for NEXTDC, it overtakes AGL even in the simple model."
+        ]
+      },
+      {
+        "h": "What would change my view",
+        "list": [
+          "NEXTDC's free cash flow turning positive well before FY36. This would bring its cash closer and shrink its fall.",
+          "AGL's borrowing. My debt capacity model has its net debt rising from A$2.9bn to A$7.1bn by FY31, which would make its shares more sensitive to rates.",
+          "A takeover offer for NEXTDC. Goodman and Digital Realty hold up to 19.9%, so its shares may follow bid news more than bond yields for now."
+        ]
+      },
+      {
+        "h": "Method and limitations",
+        "p": [
+          "I built each company's WACC using CAPM, with a 6% market risk premium and adjusted betas. I then took EV from today's share price, worked out the free cash flow it implies (EV x (WACC - growth)), and valued that same cash flow again at the higher WACC. A 1 point move is a large test, as the 10-year yield has stayed between about 4.6% and 5.4% over the past year."
+        ],
+        "list": [
+          "In the simple model, each company has one growth rate forever (5% for NEXTDC, 2% for AGL and 4% for Goodman). These, the credit spreads and AGL's and Goodman's betas are my assumptions.",
+          "NEXTDC's 33-39% assumes its value in FY36 also falls when rates rise. If buyers in FY36 paid the same price regardless, its fall would only be about 15%.",
+          "Net debt is at 30 June 2026. NEXTDC has guided to A$4.5-5.0bn of capex in FY27, so its debt is likely higher now, which would make its fall larger."
+        ],
+        "note": "Sources: Company FY26 results and FY27 guidance, ASX, Yahoo Finance, TradingView, Trading Economics, Investing.com, Chartered Accountants ANZ and KPMG (market risk premium), and my rate sensitivity, NEXTDC DCF and AGL debt capacity models. Share prices and bond yield at 24 December 2026. For study purposes only. This is not investment advice."
+      }
+    ]
   }
 ];
 
@@ -1199,6 +1377,7 @@ const CARD = {
   "origin-data-centres": ["Origin Energy", "Research note", "Why data centres barely show up in Origin's results, and why that could change."],
   "agl-debt-capacity":   ["AGL Energy", "Debt capacity model", "Two to three more years of borrowing before its Baa2 rating is at risk."],
   "paladin-nav":         ["Paladin Energy", "Net asset value model", "At US$90 uranium I get A$4.61 a share. The market is paying A$7.25."],
+  "rate-sensitivity":    ["NEXTDC, AGL and Goodman", "Rate sensitivity", "A simple model says AGL is hurt the most by rising bond yields. I think it is NEXTDC."],
   "sector-primer":       ["Power for AI data centres", "Sector primer", "Who actually makes money from AI's power demand, and is it already priced in?"]
 };
 function drawCards(){
@@ -1326,7 +1505,21 @@ function buildChart(c){ // each part of the value starts where the last one ende
   });
   return figure(c,W,H,g,`${c.title}: ${c.bars.map(b=>`${b[0]} ${aud(b[1])}`).join(', ')}.`);
 }
-const CHARTS = {cross:crossChart, build:buildChart};
+function splitChart(c){ // fall in EV, then the extra fall shareholders take because of debt
+  const sm=narrow(), W=sm?360:720, L=sm?72:90, R=56, rh=44, bh=24, H=c.bars.length*rh+30;
+  const max=Math.max(...c.bars.map(b=>b[1]+b[2])), x=v=>L+v/max*(W-L-R); let g='';
+  c.bars.forEach(([t,ev,debt],i)=>{
+    const y=i*rh+(rh-bh)/2, x1=x(ev), x2=x(ev+debt);
+    g+=`<text class="lbl" x="0" y="${y+16}">${esc(t)}</text><rect x="${L}" y="${y}" width="${x1-L}" height="${bh}" fill="var(--ink)"/><rect x="${x1}" y="${y}" width="${x2-x1}" height="${bh}" fill="var(--mute)" opacity=".55"/>`;
+    g+=`<text x="${L+8}" y="${y+16}" style="fill:var(--bg)">${ev.toFixed(1)}%</text>`;
+    if (x2-x1>34) g+=`<text class="lbl" x="${(x1+x2)/2}" y="${y+16}" text-anchor="middle">+${debt.toFixed(1)}</text>`;
+    g+=`<text class="lbl" x="${x2+8}" y="${y+16}">${(ev+debt).toFixed(1)}%</text>`;
+  });
+  const ky=H-14;
+  g+=`<rect x="${L}" y="${ky}" width="11" height="11" fill="var(--ink)"/><text x="${L+17}" y="${ky+10}">Fall in EV</text><rect x="${L+92}" y="${ky}" width="11" height="11" fill="var(--mute)" opacity=".55"/><text x="${L+109}" y="${ky+10}">Added by debt</text>`;
+  return figure(c,W,H,g,`${c.title}: ${c.bars.map(b=>`${b[0]} ${b[1].toFixed(1)}% from EV plus ${b[2].toFixed(1)}% from debt`).join(', ')}.`);
+}
+const CHARTS = {cross:crossChart, build:buildChart, split:splitChart};
 function section(s){
   let h = `<section id="s-${slug(s.h)}"><h2>${esc(s.h)}</h2>`;
   if (s.chart) h += (CHARTS[s.chart.type] || lineChart)(s.chart);
