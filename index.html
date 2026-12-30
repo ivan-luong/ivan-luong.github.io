@@ -1381,7 +1381,10 @@ const CARD = {
   "sector-primer":       ["Power for AI data centres", "Sector primer", "Who actually makes money from AI's power demand, and is it already priced in?"]
 };
 function drawCards(){
-  const f = PROJECTS[0], rest = PROJECTS.slice(1).filter(p => !p.series);
+  /* earlier projects: newest first (the three July projects ordered by relevance) */
+  const ORDER = ['origin-data-centres','whitehaven','estia','paladin','advansix'];
+  const rank = p => { const i = ORDER.indexOf(p.id); return i < 0 ? ORDER.length : i; };
+  const f = PROJECTS[0], rest = PROJECTS.slice(1).filter(p => !p.series).sort((a,b) => rank(a) - rank(b));
   const byId = id => PROJECTS.find(p => p.id === id);
   const rows = LADDER.map(([t,st,id],k) => ({t,st,k,p:id && byId(id)})).filter(r => r.st !== 'todo');
   const next = LADDER.findIndex(([,st]) => st === 'todo');
